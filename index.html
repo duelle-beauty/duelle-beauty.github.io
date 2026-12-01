@@ -115,6 +115,7 @@ section{padding:96px 0 0}
 
 
 /* dark catalog band */
+.pr:empty,#pdPrice:empty{display:none}
 .grid[hidden]{display:none}
 .shop{background:#150101;color:var(--ivory);margin-top:0;padding:88px 0 96px;position:relative}
 .anchor{position:absolute;top:0}
@@ -497,7 +498,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
 <script>
 /* ===== Настройки магазина ===== */
 var CONFIG = { whatsapp: "77089864728", instagram: "duelle.beauty" };
-/* Цены в тенге. null = цена пока не указана (покажем «по запросу») */
+/* Цены в тенге. null = цена пока не указана (цена не показывается) */
 var PRICES = { claw: null, brush: null, bag: 15500 };
 
 var CLAWS = ["Черепаховый тёмный","Жемчужная волна","Молочный глянец","Персиковая мозаика","Янтарный черепаховый","Пудровый с блёстками","Розовый мрамор","Розовая мозаика","Розовый жемчуг","Розовый вихрь","Голубой перламутр","Мятно-голубой","Лавандовый мрамор","Серо-голубой с блёстками","Белая мозаика","Ванильный глянец","Золотистая мозаика","Лимонная мозаика"];
@@ -520,7 +521,7 @@ function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function money(n){return n.toLocaleString("ru-RU").replace(/,/g," ")+" ₸"}
 function priceOf(p){return PRICES[p.cat]}
-function priceLabel(p){var v=priceOf(p);return v==null?"Цена по запросу":money(v)}
+function priceLabel(p){var v=priceOf(p);return v==null?"":money(v)}
 
 /* ===== Каталог ===== */
 function renderGrid(cat,el){
@@ -624,7 +625,7 @@ function renderCart(){
     return '<div class="line"><div class="th'+(p.cat==="bag"?" light":"")+'"><img src="'+p.img+'" alt=""></div><div>'+
       '<div class="nm">'+esc(p.title)+'</div><div class="opt">'+optText(l).map(esc).join("<br>")+'</div>'+
       '<div class="row"><div class="qty"><button type="button" data-a="minus" data-i="'+i+'" aria-label="Меньше">−</button><span>'+l.qty+'</span><button type="button" data-a="plus" data-i="'+i+'" aria-label="Больше">+</button></div>'+
-      '<span class="pr">'+(v==null?"по запросу":money(v*l.qty))+'</span></div>'+
+      '<span class="pr">'+(v==null?"":money(v*l.qty))+'</span></div>'+
       '<button type="button" class="rm" data-a="rm" data-i="'+i+'">Удалить</button></div></div>';
   }).join("");
   h+='<div class="checkout"><h4>Данные для заказа</h4>'+
@@ -634,8 +635,8 @@ function renderCart(){
   $("drBody").innerHTML=h;
   ["cName","cCity","cCom"].forEach(function(id,j){$(id).addEventListener("input",function(e){form[["name","city","comment"][j]]=e.target.value;updateLinks()})});
   var t=totals();
-  $("drFoot").innerHTML='<div class="total"><span>Итого · '+n+' шт.</span><b>'+(t.sum?money(t.sum):"—")+(t.unknown&&t.sum?" +":"")+'</b></div>'+
-    (t.unknown?'<p class="small">Стоимость позиций «по запросу» подтвердим в переписке</p>':'')+
+  $("drFoot").innerHTML='<div class="total"><span>Итого · '+n+' шт.</span><b>'+(t.sum?money(t.sum):"")+(t.unknown&&t.sum?" +":"")+'</b></div>'+
+    (t.unknown?'<p class="small">Итоговую стоимость подтвердим в WhatsApp</p>':'')+
     '<a class="btn block" id="waGo" target="_blank" rel="noopener" href="#">Оформить в WhatsApp</a>'+
     '<div class="two"><button class="btn ghost" type="button" id="copyGo">Скопировать</button><a class="btn ghost" id="igGo" target="_blank" rel="noopener" href="https://ig.me/m/'+CONFIG.instagram+'">В Instagram</a></div>'+
     '<p class="small">Для Instagram скопируйте заказ и вставьте его в Direct</p>';
@@ -649,7 +650,7 @@ function message(){
     optText(l).forEach(function(o){L.push("   "+o)});
   });
   var t=totals();L.push("");
-  if(t.sum)L.push("Итого: "+money(t.sum)+(t.unknown?" + позиции по запросу":""));
+  if(t.sum&&!t.unknown)L.push("Итого: "+money(t.sum));
   if(form.name.trim())L.push("Меня зовут: "+form.name.trim());
   if(form.city.trim())L.push("Город: "+form.city.trim());
   if(form.comment.trim())L.push("Пожелания: "+form.comment.trim());
