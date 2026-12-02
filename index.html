@@ -278,7 +278,8 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
 .gift{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:22px;padding:16px;background:var(--cream)}
 .gift-th{width:64px;height:76px;background:var(--wine);display:grid;place-items:center;overflow:hidden}
 .gift-th svg{width:30px;height:30px;stroke:var(--rose);fill:none;stroke-width:1.1}
-.gift-th img{width:100%;height:100%;object-fit:cover}
+.gift-th img{width:100%;height:100%;object-fit:contain}
+.gift-th.has-img{background:none}
 .gift .nm{font:400 19px/1.15 var(--serif)}
 .gift .opt{font-size:13px;color:var(--wine)}
 .gift .qty{height:36px;background:var(--ivory)}.gift .qty button{width:32px}
@@ -508,8 +509,8 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
 var CONFIG = { whatsapp: "77089864728", instagram: "duelle.beauty" };
 /* Цены в тенге. null = цена пока не указана (цена не показывается) */
 var PRICES = { claw: null, brush: null, bag: 15500 };
-/* Подарочный пакет: цена и фото (img: "img/gift-bag.jpg", когда будет фото) */
-var GIFT = { name: "Подарочный пакет DUÉLLE", price: 990, img: "img/gift-bag.jpg" };
+/* Подарочный пакет: цена и фото (img: "img/gift-bag.png", когда будет фото) */
+var GIFT = { name: "Подарочный пакет DUÉLLE", price: 990, img: "img/gift-bag.png" };
 
 var CLAWS = ["Черепаховый тёмный","Жемчужная волна","Молочный глянец","Персиковая мозаика","Янтарный черепаховый","Пудровый с блёстками","Розовый мрамор","Розовая мозаика","Розовый жемчуг","Розовый вихрь","Голубой перламутр","Мятно-голубой","Лавандовый мрамор","Серо-голубой с блёстками","Белая мозаика","Ванильный глянец","Золотистая мозаика","Лимонная мозаика"];
 var BRUSHES = ["Перламутровая ракушка","Черепаховая","Розовая мозаика","Радужный перламутр","Голубой перламутр","Лиловый перламутр","Розовый мрамор","Розовый жемчуг","Янтарный мрамор"];
@@ -639,7 +640,7 @@ function renderCart(){
       '<span class="pr">'+(v==null?"":money(v*l.qty))+'</span></div>'+
       '<button type="button" class="rm" data-a="rm" data-i="'+i+'">Удалить</button></div></div>';
   }).join("");
-  h+='<div class="gift"><div class="gift-th">'+(GIFT.img?'<img src="'+GIFT.img+'" alt="">':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1 12H6z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/><path d="M12 13.5c-1.2-1.6-3.2-1.2-3.2.1 0 1.2 3.2 1.4 3.2 1.4s3.2-.2 3.2-1.4c0-1.3-2-1.7-3.2-.1z"/></svg>')+'</div>'+
+  h+='<div class="gift"><div class="gift-th'+(GIFT.img?' has-img':'')+'">'+(GIFT.img?'<img src="'+GIFT.img+'" alt="">':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1 12H6z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/><path d="M12 13.5c-1.2-1.6-3.2-1.2-3.2.1 0 1.2 3.2 1.4 3.2 1.4s3.2-.2 3.2-1.4c0-1.3-2-1.7-3.2-.1z"/></svg>')+'</div>'+
      '<div class="gift-info"><div class="nm">'+GIFT.name+'</div><div class="opt">'+money(GIFT.price)+' за штуку</div></div>'+
      (gift?'<div class="qty"><button type="button" data-a="gminus" aria-label="Меньше пакетов">−</button><span>'+gift+'</span><button type="button" data-a="gplus" aria-label="Больше пакетов">+</button></div>':
      '<button type="button" class="btn ghost gift-add" data-a="gplus">Добавить</button>')+'</div>';
