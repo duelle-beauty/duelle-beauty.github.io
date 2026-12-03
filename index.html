@@ -108,6 +108,21 @@ section{padding:96px 0 0}
 .sub-head h3{font:400 clamp(30px,4vw,44px)/1.1 var(--serif);margin-top:10px}
 .sub-head p{max-width:46ch;color:var(--muted)}
 @media(max-width:700px){.sub-head{margin-top:64px}}
+.duo-card{margin-top:88px;padding-top:56px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.duo-card .ph{position:relative;display:block;width:100%;aspect-ratio:1/1;background:#F2EEEA;border:0;padding:0;cursor:pointer;overflow:hidden}
+.duo-card .ph img{width:100%;height:100%;object-fit:contain;transition:opacity .25s ease,transform .7s ease}
+.duo-card .ph:hover img{transform:scale(1.04)}
+.duo-card .di{display:grid;gap:18px;align-content:center}
+.duo-card h3{font:400 clamp(30px,3.6vw,44px)/1.1 var(--serif)}
+.duo-card .pr{font:400 24px/1 var(--serif);color:var(--wine)}
+.duo-card .lead2{color:var(--muted);max-width:44ch}
+.duo-card .btn{justify-self:start}
+.cdots{display:flex;flex-wrap:wrap;gap:10px}
+.cd{width:44px;height:44px;border-radius:50%;padding:0;border:0;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);position:relative;outline:1px solid transparent;outline-offset:3px}
+.cd::after{content:"";position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:var(--hw);border:2px solid var(--ivory)}
+.cd[aria-pressed="true"]{outline:1.5px solid var(--wine)}
+.fld .lbl .cd-name,#colName{font:400 15px/1.3 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)}
+@media(max-width:760px){.duo-card{grid-template-columns:1fr}.duo-card .btn{justify-self:stretch}}
 .card .ph img{width:100%;height:100%;object-fit:contain;transition:transform .7s ease}
 .card:hover .ph img{transform:scale(1.05)}
 .card .quick{position:absolute;left:12px;right:12px;bottom:12px;padding:13px;background:rgba(251,247,243,.95);color:var(--wine);font:400 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-align:center;opacity:0;transform:translateY(8px);transition:.3s}
@@ -400,11 +415,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
         <p>Крокодиловое тиснение, золотая фурнитура и шильдик с вашими инициалами. Внутри мягкая отделка и 4 отделения.</p>
       </div>
       <div class="grid bags" id="gridBags"></div>
-      <div class="sub-head">
-        <div><p class="eyebrow">Новинка · 9 цветов</p><h3>Двухъярусные косметички</h3></div>
-        <p>Два отделения на молнии, съёмный органайзер и резинка для кистей. Зернистая кожа, золотая или серебряная фурнитура и ваше имя или инициалы.</p>
-      </div>
-      <div class="grid bags duo" id="gridDuo"></div>
+      <div class="duo-card" id="duoCard"></div>
     </div>
   </section>
 
@@ -492,6 +503,10 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
         <span class="lbl">Цвет кристаллов: <span class="sw-name" id="swName"></span></span>
         <div class="swatches" id="swatches"></div>
       </div>
+      <div class="fld" id="fColor" hidden>
+        <span class="lbl">Цвет: <span class="sw-name" id="colName"></span></span>
+        <div class="cdots" id="colSw"></div>
+      </div>
       <div class="fld">
         <label for="pdText" id="pdTextLbl">Имя для надписи</label>
         <input id="pdText" type="text" maxlength="30" autocomplete="off">
@@ -538,15 +553,15 @@ var BAGS = [
 
 /* Двухъярусные косметички. patch: true = есть шильдик для инициалов, false = тиснение имени прямо на коже */
 var DUO = [
-  {key:"burgundy",name:"Бургунди",hw:"gold",patch:true,desc:"Фирменный винный цвет DUÉLLE и золотая фурнитура."},
-  {key:"noir",name:"Нуар",hw:"gold",patch:true,desc:"Чёрная классика с золотыми акцентами."},
-  {key:"mokko",name:"Мокко",hw:"gold",patch:true,desc:"Глубокий кофейный оттенок и золотая фурнитура."},
-  {key:"taupe",name:"Тауп",hw:"silver",patch:true,desc:"Спокойный серо-бежевый, который подходит ко всему. Серебряная фурнитура."},
-  {key:"pudra",name:"Пудра",hw:"silver",patch:false,desc:"Нежный пудрово-розовый и серебряная фурнитура."},
-  {key:"sliva",name:"Слива",hw:"silver",patch:false,desc:"Тёмная слива с серебряной фурнитурой."},
-  {key:"kashtan",name:"Каштан",hw:"silver",patch:false,desc:"Тёплый каштановый оттенок и серебряная фурнитура."},
-  {key:"karamel",name:"Карамель",hw:"silver",patch:false,desc:"Светлая карамель с серебряной фурнитурой."},
-  {key:"onyx",name:"Оникс",hw:"silver",patch:false,desc:"Глубокий чёрный и холодное серебро."}
+  {key:"burgundy",c:"#5E1B2B",name:"Бургунди",hw:"gold",patch:true,desc:"Фирменный винный цвет DUÉLLE и золотая фурнитура."},
+  {key:"noir",c:"#16141A",name:"Нуар",hw:"gold",patch:true,desc:"Чёрная классика с золотыми акцентами."},
+  {key:"mokko",c:"#4E3F33",name:"Мокко",hw:"gold",patch:true,desc:"Глубокий кофейный оттенок и золотая фурнитура."},
+  {key:"taupe",c:"#9C958A",name:"Тауп",hw:"silver",patch:true,desc:"Спокойный серо-бежевый, который подходит ко всему. Серебряная фурнитура."},
+  {key:"pudra",c:"#EDC9CC",name:"Пудра",hw:"silver",patch:false,desc:"Нежный пудрово-розовый и серебряная фурнитура."},
+  {key:"sliva",c:"#4B1D27",name:"Слива",hw:"silver",patch:false,desc:"Тёмная слива с серебряной фурнитурой."},
+  {key:"kashtan",c:"#70301F",name:"Каштан",hw:"silver",patch:false,desc:"Тёплый каштановый оттенок и серебряная фурнитура."},
+  {key:"karamel",c:"#B9794A",name:"Карамель",hw:"silver",patch:false,desc:"Светлая карамель с серебряной фурнитурой."},
+  {key:"onyx",c:"#1C1C1E",name:"Оникс",hw:"silver",patch:false,desc:"Глубокий чёрный и холодное серебро."}
 ];
 
 function pad(n){return (n<10?"0":"")+n}
@@ -555,7 +570,7 @@ var LIST = {claw:[],brush:[],bag:[],duo:[]};
 CLAWS.forEach(function(n,i){var id="k"+pad(i+1);PRODUCTS[id]={id:id,cat:"claw",code:"К-"+pad(i+1),name:n,title:"Крабик «"+n+"»",img:"img/"+id+".jpg",desc:"Крабик для волос с именем, выложенным кристаллами выбранного цвета."};LIST.claw.push(id)});
 BRUSHES.forEach(function(n,i){var id="r"+pad(i+1);PRODUCTS[id]={id:id,cat:"brush",code:"Р-"+pad(i+1),name:n,title:"Расчёска «"+n+"»",img:"img/"+id+".jpg",desc:"Расчёска с гравировкой DUÉLLE на ручке и именем из кристаллов на широкой части."};LIST.brush.push(id)});
 BAGS.forEach(function(b,i){var id="bag-"+b.key;PRODUCTS[id]={id:id,cat:"bag",code:"КС-"+(i+1),name:b.name,title:"Косметичка «"+b.name+"»",img:"img/bag-"+b.key+"-main.jpg",views:["main","open","front"].map(function(v){return "img/bag-"+b.key+"-"+v+".jpg"}),desc:b.desc+" Кожа с крокодиловым тиснением, шильдик с инициалами, 4 отделения внутри."};LIST.bag.push(id)});
-DUO.forEach(function(b,i){var id="duo-"+b.key;PRODUCTS[id]={id:id,cat:"bag",line:"duo",pers:b.patch?"initials":"name",code:"КД-"+pad(i+1)+" · "+(b.hw==="gold"?"золото":"серебро"),name:b.name,title:"Двухъярусная косметичка «"+b.name+"»",img:"img/duo-"+b.key+".jpg",views:["img/duo-"+b.key+".jpg","img/duo-open.jpg"],desc:b.desc+" Два отделения на молнии, съёмный органайзер и резинка для кистей. "+(b.patch?"Инициалы на кожаном шильдике.":"Имя или инициалы золотым тиснением прямо на коже.")};LIST.duo.push(id)});
+DUO.forEach(function(b,i){var id="duo-"+b.key;PRODUCTS[id]={id:id,cat:"bag",line:"duo",pers:b.patch?"initials":"name",code:"КД-"+pad(i+1)+" · "+(b.hw==="gold"?"золото":"серебро"),name:b.name,title:"Двухъярусная косметичка «"+b.name+"»",img:"img/duo-"+b.key+".jpg",views:["img/duo-"+b.key+".jpg","img/duo-open.jpg"],desc:b.desc+" Два отделения на молнии, съёмный органайзер и резинка для кистей. "+(b.patch?"Инициалы на кожаном шильдике.":"Имя или инициалы золотым тиснением прямо на коже.")};PRODUCTS[id].c=b.c;PRODUCTS[id].hw=b.hw;PRODUCTS[id].key=b.key;LIST.duo.push(id)});
 
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
@@ -570,7 +585,7 @@ function renderGrid(cat,el){
       '<span class="info"><span class="code">'+p.code+'</span><span class="nm">'+esc(p.name)+'</span>'+((cat==='bag'||cat==='duo')?'<span class="pr">'+priceLabel(p)+'</span>':'')+'</span></button>';
   }).join("");
 }
-renderGrid("claw","gridClaws");renderGrid("brush","gridBrushes");renderGrid("bag","gridBags");renderGrid("duo","gridDuo");
+renderGrid("claw","gridClaws");renderGrid("brush","gridBrushes");renderGrid("bag","gridBags");
 function renderStones(){
   $("gridStones").innerHTML=STONES.map(function(s,i){return '<button type="button" class="stone" data-s="'+i+'" aria-pressed="'+(picked===i)+'"><img src="img/s'+pad(i+1)+'.jpg" alt="" loading="lazy"><span>'+s+'</span></button>'}).join("");
   $("stoneNote").innerHTML=picked==null?"Нажмите на цвет, чтобы выбрать его":'Выбран цвет: <b>'+STONES[picked].toLowerCase()+'</b>. Теперь выберите основу <a href="#catalog">в каталоге</a>';
@@ -579,6 +594,24 @@ var picked=null;
 try{var ps=localStorage.getItem("duelle_stone");if(ps!==null&&STONES[+ps])picked=+ps}catch(e){}
 renderStones();
 $("gridStones").addEventListener("click",function(e){var b=e.target.closest(".stone");if(!b)return;picked=+b.dataset.s;cur.stone=picked;try{localStorage.setItem("duelle_stone",picked)}catch(e){}renderStones();toast("Цвет «"+STONES[picked].toLowerCase()+"» выбран",true)});
+
+/* ===== Двухъярусные: одна карточка, все цвета ===== */
+var duoSel="duo-"+DUO[0].key;
+function hwName(p){return p.hw==="gold"?"золотая фурнитура":"серебряная фурнитура"}
+function dots(sel){return LIST.duo.map(function(id){var q=PRODUCTS[id];return '<button type="button" class="cd" data-k="'+id+'" style="--c:'+q.c+';--hw:'+(q.hw==="gold"?"#C9A35A":"#C8C8CC")+'" aria-pressed="'+(id===sel)+'" aria-label="'+esc(q.name)+'" title="'+esc(q.name)+'"></button>'}).join("")}
+function renderDuo(){
+  var p=PRODUCTS[duoSel];
+  $("duoCard").innerHTML='<button type="button" class="ph" data-open aria-label="Открыть '+esc(p.title)+'"><img id="duoImg" src="'+p.img+'" alt="'+esc(p.title)+'"></button>'+
+    '<div class="di"><p class="eyebrow">Новинка · '+LIST.duo.length+' цветов</p><h3>Двухъярусная косметичка</h3>'+(priceLabel(p)?'<p class="pr">'+priceLabel(p)+'</p>':'')+
+    '<p class="lead2">Два отделения на молнии, съёмный органайзер и резинка для кистей. Выберите цвет, а имя или инициалы добавим тиснением.</p>'+
+    '<div class="fld"><span class="lbl">Цвет: <span class="cd-name">'+esc(p.name)+' · '+hwName(p)+'</span></span><div class="cdots">'+dots(duoSel)+'</div></div>'+
+    '<button type="button" class="btn" data-open>Выбрать</button></div>';
+}
+$("duoCard").addEventListener("click",function(e){
+  var d=e.target.closest(".cd");if(d){duoSel=d.dataset.k;renderDuo();return}
+  var o=e.target.closest("[data-open]");if(o)openProduct(duoSel,o);
+});
+renderDuo();
 
 /* ===== Окно товара ===== */
 var cur={id:null,stone:0,qty:1,view:0},lastFocus=null;
@@ -589,6 +622,16 @@ function openProduct(id,opener,li){
   editIdx=(li==null)?null:li;var L=editIdx==null?null:cart[editIdx];
   if(L){if(L.stone!=null)cur.stone=L.stone;cur.qty=L.qty}
   $("toast").classList.remove("on");
+  applyProduct(p);
+  $("pdText").value=L?L.text:"";
+  $("addBtn").textContent=L?"Сохранить изменения":"Добавить в корзину";
+  renderSwatches();$("qVal").textContent=cur.qty;
+  $("pd").hidden=false;showScrim(true);
+  requestAnimationFrame(function(){$("pd").classList.add("on")});
+  document.body.style.overflow="hidden";
+  setTimeout(function(){$("pdClose").focus()},50);
+}
+function applyProduct(p){
   $("pdCode").textContent=p.code;$("pdTitle").textContent=p.title;$("pdPrice").textContent=priceLabel(p);$("pdDesc").textContent=p.desc;
   $("pdMedia").className="pd-media"+(p.cat==="bag"?" light":"");
   var isBag=p.cat==="bag";
@@ -598,14 +641,11 @@ function openProduct(id,opener,li){
   $("pdText").placeholder=byName?"Например, Amina":isBag?"Например, A.S":"Например, Амина";
   $("pdText").maxLength=byName?12:isBag?5:30;
   $("pdText").style.textTransform=(isBag&&!byName)?"uppercase":"none";
-  $("pdText").value=L?L.text:"";
-  $("addBtn").textContent=L?"Сохранить изменения":"Добавить в корзину";
-  renderMedia();renderSwatches();$("qVal").textContent=cur.qty;
-  $("pd").hidden=false;showScrim(true);
-  requestAnimationFrame(function(){$("pd").classList.add("on")});
-  document.body.style.overflow="hidden";
-  setTimeout(function(){$("pdClose").focus()},50);
+  var isDuo=p.line==="duo";$("fColor").hidden=!isDuo;
+  if(isDuo){$("colName").textContent=p.name+" · "+hwName(p);$("colSw").innerHTML=dots(p.id)}
+  renderMedia();
 }
+$("colSw").addEventListener("click",function(e){var d=e.target.closest(".cd");if(!d)return;cur.id=d.dataset.k;cur.view=0;duoSel=cur.id;applyProduct(PRODUCTS[cur.id]);renderDuo()});
 function renderMedia(){
   var p=PRODUCTS[cur.id];var src=p.views?p.views[cur.view]:p.img;
   $("pdImg").src=src;$("pdImg").alt=p.title;
