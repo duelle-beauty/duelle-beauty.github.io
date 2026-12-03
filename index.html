@@ -103,6 +103,11 @@ section{padding:96px 0 0}
 .card .ph{position:relative;background:var(--tile);aspect-ratio:1/1;overflow:hidden;display:grid;place-items:center}
 .grid.brushes .card .ph{aspect-ratio:17/10}
 .grid.bags .card .ph{aspect-ratio:892/520;background:#F2EEEA}
+.grid.bags.duo .card .ph{aspect-ratio:1/1}
+.sub-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px;margin:88px 0 36px;padding-top:40px;border-top:1px solid var(--line)}
+.sub-head h3{font:400 clamp(30px,4vw,44px)/1.1 var(--serif);margin-top:10px}
+.sub-head p{max-width:46ch;color:var(--muted)}
+@media(max-width:700px){.sub-head{margin-top:64px}}
 .card .ph img{width:100%;height:100%;object-fit:contain;transition:transform .7s ease}
 .card:hover .ph img{transform:scale(1.05)}
 .card .quick{position:absolute;left:12px;right:12px;bottom:12px;padding:13px;background:rgba(251,247,243,.95);color:var(--wine);font:400 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-align:center;opacity:0;transform:translateY(8px);transition:.3s}
@@ -391,10 +396,15 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
   <section id="bags">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Новинка · 3 цвета</p><h2>Косметички с инициалами</h2></div>
+        <div><p class="eyebrow">Крокодиловое тиснение · 3 цвета</p><h2>Косметички с инициалами</h2></div>
         <p>Крокодиловое тиснение, золотая фурнитура и шильдик с вашими инициалами. Внутри мягкая отделка и 4 отделения.</p>
       </div>
       <div class="grid bags" id="gridBags"></div>
+      <div class="sub-head">
+        <div><p class="eyebrow">Новинка · 9 цветов</p><h3>Двухъярусные косметички</h3></div>
+        <p>Два отделения на молнии, съёмный органайзер и резинка для кистей. Зернистая кожа, золотая или серебряная фурнитура и ваше имя или инициалы.</p>
+      </div>
+      <div class="grid bags duo" id="gridDuo"></div>
     </div>
   </section>
 
@@ -513,7 +523,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
 /* ===== Настройки магазина ===== */
 var CONFIG = { whatsapp: "77089864728", instagram: "duelle.beauty" };
 /* Цены в тенге. null = цена пока не указана (цена не показывается) */
-var PRICES = { claw: 6500, brush: 7900, bag: 15500 };
+var PRICES = { claw: 6500, brush: 7900, bag: 15500, duo: null };
 /* Подарочный пакет: цена и фото (img: "img/gift-bag.png", когда будет фото) */
 var GIFT = { name: "Подарочный пакет DUÉLLE", price: 990, img: "img/gift-bag.png" };
 
@@ -526,27 +536,41 @@ var BAGS = [
   {key:"black",name:"Чёрная",desc:"Строгая классика и золотая фурнитура."}
 ];
 
+/* Двухъярусные косметички. patch: true = есть шильдик для инициалов, false = тиснение имени прямо на коже */
+var DUO = [
+  {key:"burgundy",name:"Бургунди",hw:"gold",patch:true,desc:"Фирменный винный цвет DUÉLLE и золотая фурнитура."},
+  {key:"noir",name:"Нуар",hw:"gold",patch:true,desc:"Чёрная классика с золотыми акцентами."},
+  {key:"mokko",name:"Мокко",hw:"gold",patch:true,desc:"Глубокий кофейный оттенок и золотая фурнитура."},
+  {key:"taupe",name:"Тауп",hw:"silver",patch:true,desc:"Спокойный серо-бежевый, который подходит ко всему. Серебряная фурнитура."},
+  {key:"pudra",name:"Пудра",hw:"silver",patch:false,desc:"Нежный пудрово-розовый и серебряная фурнитура."},
+  {key:"sliva",name:"Слива",hw:"silver",patch:false,desc:"Тёмная слива с серебряной фурнитурой."},
+  {key:"kashtan",name:"Каштан",hw:"silver",patch:false,desc:"Тёплый каштановый оттенок и серебряная фурнитура."},
+  {key:"karamel",name:"Карамель",hw:"silver",patch:false,desc:"Светлая карамель с серебряной фурнитурой."},
+  {key:"onyx",name:"Оникс",hw:"silver",patch:false,desc:"Глубокий чёрный и холодное серебро."}
+];
+
 function pad(n){return (n<10?"0":"")+n}
 var PRODUCTS = {};
-var LIST = {claw:[],brush:[],bag:[]};
+var LIST = {claw:[],brush:[],bag:[],duo:[]};
 CLAWS.forEach(function(n,i){var id="k"+pad(i+1);PRODUCTS[id]={id:id,cat:"claw",code:"К-"+pad(i+1),name:n,title:"Крабик «"+n+"»",img:"img/"+id+".jpg",desc:"Крабик для волос с именем, выложенным кристаллами выбранного цвета."};LIST.claw.push(id)});
 BRUSHES.forEach(function(n,i){var id="r"+pad(i+1);PRODUCTS[id]={id:id,cat:"brush",code:"Р-"+pad(i+1),name:n,title:"Расчёска «"+n+"»",img:"img/"+id+".jpg",desc:"Расчёска с гравировкой DUÉLLE на ручке и именем из кристаллов на широкой части."};LIST.brush.push(id)});
 BAGS.forEach(function(b,i){var id="bag-"+b.key;PRODUCTS[id]={id:id,cat:"bag",code:"КС-"+(i+1),name:b.name,title:"Косметичка «"+b.name+"»",img:"img/bag-"+b.key+"-main.jpg",views:["main","open","front"].map(function(v){return "img/bag-"+b.key+"-"+v+".jpg"}),desc:b.desc+" Кожа с крокодиловым тиснением, шильдик с инициалами, 4 отделения внутри."};LIST.bag.push(id)});
+DUO.forEach(function(b,i){var id="duo-"+b.key;PRODUCTS[id]={id:id,cat:"bag",line:"duo",pers:b.patch?"initials":"name",code:"КД-"+pad(i+1)+" · "+(b.hw==="gold"?"золото":"серебро"),name:b.name,title:"Двухъярусная косметичка «"+b.name+"»",img:"img/duo-"+b.key+".jpg",views:["img/duo-"+b.key+".jpg","img/duo-open.jpg"],desc:b.desc+" Два отделения на молнии, съёмный органайзер и резинка для кистей. "+(b.patch?"Инициалы на кожаном шильдике.":"Имя или инициалы золотым тиснением прямо на коже.")};LIST.duo.push(id)});
 
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function money(n){return n.toLocaleString("ru-RU").replace(/,/g," ")+" ₸"}
-function priceOf(p){return PRICES[p.cat]}
+function priceOf(p){return p.line?PRICES[p.line]:PRICES[p.cat]}
 function priceLabel(p){var v=priceOf(p);return v==null?"":money(v)}
 
 /* ===== Каталог ===== */
 function renderGrid(cat,el){
   $(el).innerHTML=LIST[cat].map(function(id){var p=PRODUCTS[id];
     return '<button class="card" type="button" data-id="'+id+'"><span class="ph"><img src="'+p.img+'" alt="'+esc(p.title)+'" loading="lazy"><span class="quick">Выбрать</span></span>'+
-      '<span class="info"><span class="code">'+p.code+'</span><span class="nm">'+esc(p.name)+'</span>'+(cat==='bag'?'<span class="pr">'+priceLabel(p)+'</span>':'')+'</span></button>';
+      '<span class="info"><span class="code">'+p.code+'</span><span class="nm">'+esc(p.name)+'</span>'+((cat==='bag'||cat==='duo')?'<span class="pr">'+priceLabel(p)+'</span>':'')+'</span></button>';
   }).join("");
 }
-renderGrid("claw","gridClaws");renderGrid("brush","gridBrushes");renderGrid("bag","gridBags");
+renderGrid("claw","gridClaws");renderGrid("brush","gridBrushes");renderGrid("bag","gridBags");renderGrid("duo","gridDuo");
 function renderStones(){
   $("gridStones").innerHTML=STONES.map(function(s,i){return '<button type="button" class="stone" data-s="'+i+'" aria-pressed="'+(picked===i)+'"><img src="img/s'+pad(i+1)+'.jpg" alt="" loading="lazy"><span>'+s+'</span></button>'}).join("");
   $("stoneNote").innerHTML=picked==null?"Нажмите на цвет, чтобы выбрать его":'Выбран цвет: <b>'+STONES[picked].toLowerCase()+'</b>. Теперь выберите основу <a href="#catalog">в каталоге</a>';
@@ -569,10 +593,11 @@ function openProduct(id,opener,li){
   $("pdMedia").className="pd-media"+(p.cat==="bag"?" light":"");
   var isBag=p.cat==="bag";
   $("fStone").hidden=isBag;
-  $("pdTextLbl").textContent=isBag?"Инициалы на шильдике":"Имя для надписи";
-  $("pdText").placeholder=isBag?"Например, A.S":"Например, Амина";
-  $("pdText").maxLength=isBag?5:30;
-  $("pdText").style.textTransform=isBag?"uppercase":"none";
+  var byName=p.pers==="name";
+  $("pdTextLbl").textContent=byName?"Имя или инициалы для тиснения":isBag?"Инициалы на шильдике":"Имя для надписи";
+  $("pdText").placeholder=byName?"Например, Amina":isBag?"Например, A.S":"Например, Амина";
+  $("pdText").maxLength=byName?12:isBag?5:30;
+  $("pdText").style.textTransform=(isBag&&!byName)?"uppercase":"none";
   $("pdText").value=L?L.text:"";
   $("addBtn").textContent=L?"Сохранить изменения":"Добавить в корзину";
   renderMedia();renderSwatches();$("qVal").textContent=cur.qty;
@@ -604,7 +629,7 @@ $("qMinus").addEventListener("click",function(){cur.qty=Math.max(1,cur.qty-1);$(
 $("qPlus").addEventListener("click",function(){cur.qty=Math.min(20,cur.qty+1);$("qVal").textContent=cur.qty});
 $("pdClose").addEventListener("click",closeProduct);
 $("addBtn").addEventListener("click",function(){
-  var p=PRODUCTS[cur.id];var text=$("pdText").value.trim();if(p.cat==="bag")text=text.toUpperCase();
+  var p=PRODUCTS[cur.id];var text=$("pdText").value.trim();if(p.cat==="bag"&&p.pers!=="name")text=text.toUpperCase();
   var line={id:p.id,stone:p.cat==="bag"?null:cur.stone,text:text,qty:cur.qty};
   if(editIdx!=null&&cart[editIdx]){cart[editIdx]=line;save();renderCart();closeProduct();toast("Изменения сохранены",true);return}
   addToCart(line);
@@ -627,7 +652,7 @@ function addToCart(l){
 function count(){return cart.reduce(function(s,l){return s+l.qty},0)}
 function optText(l){
   var p=PRODUCTS[l.id],o=[];
-  if(p.cat==="bag")o.push("Инициалы: "+(l.text||"уточню"));
+  if(p.cat==="bag")o.push((p.pers==="name"?"Тиснение: ":"Инициалы: ")+(l.text||"уточню"));
   else{o.push("Имя: "+(l.text||"уточню"));o.push("Кристаллы: "+(l.stone===-1?"другой цвет, уточню":STONES[l.stone].toLowerCase()))}
   return o;
 }
