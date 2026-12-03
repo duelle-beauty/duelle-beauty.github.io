@@ -128,7 +128,7 @@ section{padding:96px 0 0}
 .duo-card h4{font:400 22px/1.15 var(--serif)}
 .duo-card .pr{font:400 22px/1 var(--serif);color:var(--wine)}
 .duo-card .btn{justify-self:start}
-@media(max-width:600px){.duo-card .tag{top:8px;left:8px;padding:5px 7px;font-size:8px;letter-spacing:.18em}.duo-cards{gap:28px 12px}.duo-card{gap:12px}.duo-card .di{gap:10px}.duo-card h4{font-size:18px}.duo-card .eyebrow{font-size:9px;letter-spacing:.16em;gap:6px}.duo-card .eyebrow i{width:8px;height:8px;flex:none}.duo-card .pr{font-size:17px}.duo-card .fld{gap:8px}.duo-card .lbl{font-size:9px;letter-spacing:.14em}.duo-card .cd-name{font-size:13px!important}.duo-card .cdots{gap:5px}.duo-card .cd{width:22px;height:22px;outline-offset:2px}.duo-card .cnt{display:none}.duo-card .btn{justify-self:stretch;min-height:40px;padding:0 8px;font-size:10px;letter-spacing:.16em}}
+@media(max-width:600px){.duo-card .vbtn{right:8px;bottom:8px;padding:6px 8px;font-size:8px;letter-spacing:.16em}.duo-card .tag{top:8px;left:8px;padding:5px 7px;font-size:8px;letter-spacing:.18em}.duo-cards{gap:28px 12px}.duo-card{gap:12px}.duo-card .di{gap:10px}.duo-card h4{font-size:18px}.duo-card .eyebrow{font-size:9px;letter-spacing:.16em;gap:6px}.duo-card .eyebrow i{width:8px;height:8px;flex:none}.duo-card .pr{font-size:17px}.duo-card .fld{gap:8px}.duo-card .lbl{font-size:9px;letter-spacing:.14em}.duo-card .cd-name{font-size:13px!important}.duo-card .cdots{gap:5px}.duo-card .cd{width:22px;height:22px;outline-offset:2px}.duo-card .cnt{display:none}.duo-card .btn{justify-self:stretch;min-height:40px;padding:0 8px;font-size:10px;letter-spacing:.16em}}
 .cdots{display:flex;flex-wrap:wrap;gap:10px}
 .cd{width:44px;height:44px;border-radius:50%;padding:0;border:0;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);position:relative;outline:1px solid transparent;outline-offset:3px}
 .cd[aria-pressed="true"]{outline:1.5px solid var(--wine)}
@@ -256,6 +256,13 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
 .thumbs button{width:72px;height:56px;padding:0;border:1px solid transparent;background:#F2EEEA;cursor:pointer}
 .thumbs button[aria-pressed="true"]{border-color:var(--wine)}
 .thumbs img{width:100%;height:100%;object-fit:contain}
+.thumbs button.vt{position:relative}
+.thumbs button.vt img{object-fit:cover}
+.thumbs .play{position:absolute;inset:0;margin:auto;width:24px;height:24px;border-radius:50%;background:rgba(91,20,38,.85)}
+.thumbs .play::after{content:"";position:absolute;left:9px;top:7px;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff}
+.pd-media video.main{background:#F2EEEA}
+.duo-card .vbtn{position:absolute;right:12px;bottom:12px;z-index:1;display:flex;align-items:center;gap:7px;padding:8px 11px;background:rgba(251,247,243,.94);color:var(--wine);font:400 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.duo-card .vbtn::before{content:"";border-style:solid;border-width:4px 0 4px 7px;border-color:transparent transparent transparent var(--wine)}
 .pd-body{padding:44px 40px;display:grid;gap:22px;align-content:start}
 .pd-body h3{font-size:42px}
 .pd-price{font:400 24px/1 var(--serif);color:var(--wine)}
@@ -503,6 +510,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
     <button class="close" id="pdClose" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     <div class="pd-media" id="pdMedia">
       <img class="main" id="pdImg" alt="">
+      <video class="main" id="pdVid" muted loop playsinline preload="none" poster="img/duo-video.jpg" hidden></video>
       <div class="thumbs" id="pdThumbs"></div>
     </div>
     <div class="pd-body">
@@ -583,7 +591,7 @@ var LIST = {claw:[],brush:[],bag:[],duo:[]};
 CLAWS.forEach(function(n,i){var id="k"+pad(i+1);PRODUCTS[id]={id:id,cat:"claw",code:"К-"+pad(i+1),name:n,title:"Крабик «"+n+"»",img:"img/"+id+".jpg",desc:"Крабик для волос с именем, выложенным кристаллами выбранного цвета."};LIST.claw.push(id)});
 BRUSHES.forEach(function(n,i){var id="r"+pad(i+1);PRODUCTS[id]={id:id,cat:"brush",code:"Р-"+pad(i+1),name:n,title:"Расчёска «"+n+"»",img:"img/"+id+".jpg",desc:"Расчёска с гравировкой DUÉLLE на ручке и именем из кристаллов на широкой части."};LIST.brush.push(id)});
 BAGS.forEach(function(b,i){var id="bag-"+b.key;PRODUCTS[id]={id:id,cat:"bag",code:"КС-"+(i+1),name:b.name,title:"Косметичка «"+b.name+"»",img:"img/bag-"+b.key+"-main.jpg",views:["main","open","front"].map(function(v){return "img/bag-"+b.key+"-"+v+".jpg"}),desc:b.desc+" Кожа с крокодиловым тиснением, шильдик с инициалами, 4 отделения внутри."};LIST.bag.push(id)});
-DUO.forEach(function(b,i){var id="duo-"+b.key;PRODUCTS[id]={id:id,cat:"bag",line:"duo",pers:b.patch?"initials":"name",code:"КД-"+pad(i+1)+" · "+(b.hw==="gold"?"золото":"серебро"),name:b.name,title:"Двухъярусная косметичка «"+b.name+"»",img:"img/duo-"+b.key+".jpg",views:["img/duo-"+b.key+".jpg","img/duo-open.jpg"],desc:b.desc+" Два отделения на молнии, съёмный органайзер и резинка для кистей. "+(b.patch?"Инициалы на кожаном шильдике.":"Имя или инициалы золотым тиснением прямо на коже.")};PRODUCTS[id].c=b.c;PRODUCTS[id].hw=b.hw;PRODUCTS[id].key=b.key;LIST.duo.push(id)});
+DUO.forEach(function(b,i){var id="duo-"+b.key;PRODUCTS[id]={id:id,cat:"bag",line:"duo",pers:b.patch?"initials":"name",code:"КД-"+pad(i+1)+" · "+(b.hw==="gold"?"золото":"серебро"),name:b.name,title:"Двухъярусная косметичка «"+b.name+"»",img:"img/duo-"+b.key+".jpg",views:["img/duo-"+b.key+".jpg","img/duo-open.jpg","img/duo-video.mp4"],desc:b.desc+" Два отделения на молнии, съёмный органайзер и резинка для кистей. "+(b.patch?"Инициалы на кожаном шильдике.":"Имя или инициалы золотым тиснением прямо на коже.")};PRODUCTS[id].c=b.c;PRODUCTS[id].hw=b.hw;PRODUCTS[id].key=b.key;LIST.duo.push(id)});
 
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
@@ -618,7 +626,7 @@ function dots(sel){var hw=PRODUCTS[sel].hw;return LIST.duo.filter(function(id){r
 function renderDuo(){
   $("duoCards").innerHTML=GROUPS.map(function(g){var p=PRODUCTS[duoSel[g.hw]];
     return '<article class="duo-card" data-g="'+g.hw+'" style="--hw:'+(g.hw==="gold"?"#C9A35A":"#C8C8CC")+'">'+
-      '<button type="button" class="ph" data-open aria-label="Открыть '+esc(p.title)+'"><span class="tag">Новинка</span><img src="'+p.img+'" alt="'+esc(p.title)+'"></button>'+
+      '<button type="button" class="ph" data-open aria-label="Открыть '+esc(p.title)+'"><span class="tag">Новинка</span><span class="vbtn" data-video>Видео</span><img src="'+p.img+'" alt="'+esc(p.title)+'"></button>'+
       '<div class="di"><p class="eyebrow"><i></i>'+g.title+'<span class="cnt"> · '+cw(g.ids.length)+'</span></p><h4>Двухъярусная косметичка</h4>'+(priceLabel(p)?'<p class="pr">'+priceLabel(p)+'</p>':'')+
       '<div class="fld"><span class="lbl">Цвет: <span class="cd-name">'+esc(p.name)+'</span></span><div class="cdots">'+dots(p.id)+'</div></div>'+
       '<button type="button" class="btn" data-open>Выбрать</button></div></article>';
@@ -627,7 +635,7 @@ function renderDuo(){
 $("duoCards").addEventListener("click",function(e){
   var card=e.target.closest(".duo-card");if(!card)return;var hw=card.dataset.g;
   var d=e.target.closest(".cd");if(d){duoSel[hw]=d.dataset.k;renderDuo();return}
-  var o=e.target.closest("[data-open]");if(o)openProduct(duoSel[hw],o);
+  var o=e.target.closest("[data-open]");if(o){openProduct(duoSel[hw],o);if(e.target.closest("[data-video]")){cur.view=PRODUCTS[duoSel[hw]].views.length-1;renderMedia()}}
 });
 renderDuo();
 
@@ -664,10 +672,12 @@ function applyProduct(p){
   renderMedia();
 }
 $("colSw").addEventListener("click",function(e){var d=e.target.closest(".cd");if(!d)return;cur.id=d.dataset.k;cur.view=0;var q=PRODUCTS[cur.id];duoSel[q.hw]=cur.id;applyProduct(q);renderDuo()});
+function isVid(v){return /\.mp4$/.test(v)}
 function renderMedia(){
-  var p=PRODUCTS[cur.id];var src=p.views?p.views[cur.view]:p.img;
-  $("pdImg").src=src;$("pdImg").alt=p.title;
-  $("pdThumbs").innerHTML=p.views?p.views.map(function(v,i){return '<button type="button" data-v="'+i+'" aria-pressed="'+(i===cur.view)+'" aria-label="Фото '+(i+1)+'"><img src="'+v+'" alt=""></button>'}).join(""):"";
+  var p=PRODUCTS[cur.id];var src=p.views?p.views[cur.view]:p.img;var vid=$("pdVid");
+  if(isVid(src)){$("pdImg").hidden=true;vid.hidden=false;if(vid.getAttribute("src")!==src)vid.src=src;vid.muted=true;var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){})}
+  else{vid.pause();vid.hidden=true;$("pdImg").hidden=false;$("pdImg").src=src;$("pdImg").alt=p.title}
+  $("pdThumbs").innerHTML=p.views?p.views.map(function(v,i){return '<button type="button" class="'+(isVid(v)?"vt":"")+'" data-v="'+i+'" aria-pressed="'+(i===cur.view)+'" aria-label="'+(isVid(v)?"Видео":"Фото "+(i+1))+'"><img src="'+(isVid(v)?"img/duo-video.jpg":v)+'" alt="">'+(isVid(v)?'<span class="play" aria-hidden="true"></span>':'')+'</button>'}).join(""):"";
 }
 function renderSwatches(){
   var h=STONES.map(function(s,i){return '<button type="button" class="sw" data-s="'+i+'" aria-pressed="'+(cur.stone===i)+'" aria-label="'+s+'" title="'+s+'"><img src="img/s'+pad(i+1)+'.jpg" alt=""></button>'}).join("");
@@ -676,6 +686,7 @@ function renderSwatches(){
   $("swName").textContent=cur.stone===-1?"другой, уточню в переписке":STONES[cur.stone];
 }
 function closeProduct(){
+  $("pdVid").pause();
   $("pd").classList.remove("on");
   setTimeout(function(){$("pd").hidden=true},250);
   if(!$("drawer").classList.contains("on")){showScrim(false);document.body.style.overflow=""}
