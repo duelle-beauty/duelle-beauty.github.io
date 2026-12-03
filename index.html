@@ -108,6 +108,19 @@ section{padding:96px 0 0}
 .sub-head h3{font:400 clamp(30px,4vw,44px)/1.1 var(--serif);margin-top:10px}
 .sub-head p{max-width:46ch;color:var(--muted)}
 @media(max-width:700px){.sub-head{margin-top:64px}}
+.duo-band{position:relative;margin-top:96px;padding:104px 0 112px;color:var(--ivory);background:#1A0508 url(img/theatre.jpg) center top/100% auto no-repeat;isolation:isolate}
+.duo-band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(26,5,8,.5) 0,rgba(26,5,8,.62) 46vw,rgba(26,5,8,.9) 110vw,#1A0508 133vw)}
+@media(min-width:1100px){.duo-band{background-position:center 18%;background-size:cover}.duo-band::before{background:linear-gradient(180deg,rgba(26,5,8,.55) 0%,rgba(26,5,8,.7) 45%,rgba(26,5,8,.88) 100%)}}
+.duo-head{text-align:center;display:grid;justify-items:center;gap:14px;margin-bottom:52px}
+.duo-head .eyebrow{color:#D9B8AE}
+.duo-head h2{font-size:clamp(38px,5vw,60px);color:var(--ivory);text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.duo-head p{text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.duo-head p:last-child{max-width:48ch;color:rgba(251,247,243,.78);font-size:15px}
+.duo-band .card .code{color:#D9B8AE}
+.duo-band .card .nm{color:var(--ivory)}
+.duo-band .card .pr{color:var(--rose)}
+.duo-band .card .ph{box-shadow:0 18px 40px rgba(0,0,0,.35)}
+@media(max-width:700px){.duo-band{margin-top:72px;padding:72px 0 80px}}
 .card .ph img{width:100%;height:100%;object-fit:contain;transition:transform .7s ease}
 .card:hover .ph img{transform:scale(1.05)}
 .card .quick{position:absolute;left:12px;right:12px;bottom:12px;padding:13px;background:rgba(251,247,243,.95);color:var(--wine);font:400 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-align:center;opacity:0;transform:translateY(8px);transition:.3s}
@@ -400,11 +413,16 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
         <p>Крокодиловое тиснение, золотая фурнитура и шильдик с вашими инициалами. Внутри мягкая отделка и 4 отделения.</p>
       </div>
       <div class="grid bags" id="gridBags"></div>
-      <div class="sub-head">
-        <div><p class="eyebrow">Новинка · 9 цветов</p><h3>Двухъярусные косметички</h3></div>
-        <p>Два отделения на молнии, съёмный органайзер и резинка для кистей. Зернистая кожа, золотая или серебряная фурнитура и ваше имя или инициалы.</p>
+    </div>
+    <div class="duo-band" id="new">
+      <div class="wrap">
+        <div class="duo-head">
+          <p class="eyebrow">Новинка · 9 цветов</p>
+          <h2>Двухъярусные косметички</h2>
+          <p>Два отделения на молнии, съёмный органайзер и резинка для кистей. Зернистая кожа, золотая или серебряная фурнитура и ваше имя или инициалы.</p>
+        </div>
+        <div class="grid bags duo" id="gridDuo"></div>
       </div>
-      <div class="grid bags duo" id="gridDuo"></div>
     </div>
   </section>
 
