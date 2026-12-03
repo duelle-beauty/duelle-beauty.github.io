@@ -54,10 +54,15 @@ nav.cats a{flex:none;font:400 11px/1 var(--sans);letter-spacing:.24em;text-trans
 nav.cats a:hover{border-color:var(--wine);color:var(--wine)}
 .hide-sm{display:inline}
 .bar .left{display:flex;align-items:center;gap:18px;min-width:0}
-.lang{display:flex;align-items:center;gap:2px}
-.lang button{min-width:32px;height:32px;padding:0 4px;background:none;border:0;border-bottom:1px solid transparent;cursor:pointer;font:400 11px/1 var(--sans);letter-spacing:.14em;color:var(--muted)}
-.lang button[aria-pressed="true"]{color:var(--wine);border-bottom-color:var(--wine)}
-.lang button:hover{color:var(--wine)}
+.lang-wrap{position:relative}
+.lang-code{font:400 11px/1 var(--sans);letter-spacing:.14em}
+#langBtn{gap:6px;margin-left:-6px;color:var(--ink)}
+.lang-menu{position:absolute;top:calc(100% + 8px);left:0;z-index:35;min-width:170px;padding:6px;background:var(--ivory);border:1px solid var(--line);box-shadow:0 14px 40px rgba(26,6,10,.14);display:grid}
+.lang-menu[hidden]{display:none}
+.lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 14px;background:none;border:0;cursor:pointer;text-align:left;font:400 15px/1 var(--sans);color:var(--ink)}
+.lang-menu button:hover{background:var(--cream)}
+.lang-menu button[aria-checked="true"]{color:var(--wine)}
+.lang-menu button[aria-checked="true"]::after{content:"";width:6px;height:11px;border:solid var(--wine);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-3px}
 @media(max-width:700px){.hide-sm{display:none}.logo{font-size:24px}.bar{height:62px}nav.cats{gap:2px 18px;padding-bottom:10px}nav.cats a{letter-spacing:.14em;font-size:10.5px}.bar .left{font-size:9.5px;letter-spacing:.12em}}
 
 /* hero */
@@ -351,7 +356,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
 .toast{position:fixed;z-index:60;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.3s;background:var(--ink);color:var(--ivory);padding:14px 16px 14px 22px;display:flex;align-items:center;gap:18px;font-size:14px;max-width:calc(100% - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast button{background:none;border:0;border-bottom:1px solid var(--rose);color:var(--rose);font:400 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:6px 0;cursor:pointer}
-@media(max-width:380px){.logo{font-size:20px;letter-spacing:.26em;padding-left:.26em}.icon-btn{min-width:36px;padding:0 2px}.lang button{min-width:26px;font-size:10px;letter-spacing:.08em}.tm{gap:8px}.tm div{min-width:40px}.tm b{font-size:28px}.tm .sep{font-size:24px}.tm span{font-size:9px;letter-spacing:.12em}.duo-card .cd{width:19px;height:19px}.duo-card .cdots{gap:4px}.hero .copy{padding-left:18px;padding-right:18px}}
+@media(max-width:380px){.logo{font-size:20px;letter-spacing:.26em;padding-left:.26em}.icon-btn{min-width:36px;padding:0 2px}.lang-code{font-size:10px;letter-spacing:.08em}#langBtn{gap:3px}.tm{gap:8px}.tm div{min-width:40px}.tm b{font-size:28px}.tm .sep{font-size:24px}.tm span{font-size:9px;letter-spacing:.12em}.duo-card .cd{width:19px;height:19px}.duo-card .cdots{gap:4px}.hero .copy{padding-left:18px;padding-right:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -363,7 +368,20 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
 <header class="site">
   <div class="wrap">
     <div class="bar">
-      <div class="left"><div class="lang" role="group" aria-label="Язык · Тіл · Language"><button type="button" data-lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="kk" aria-pressed="false">KZ</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="hide-sm" href="#how" data-i="how">Как заказать</a></div>
+      <div class="left">
+        <div class="lang-wrap">
+          <button class="icon-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Язык · Тіл · Language">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/></svg>
+            <span class="lang-code" id="langCode">RU</span>
+          </button>
+          <div class="lang-menu" id="langMenu" role="menu" hidden>
+            <button type="button" role="menuitemradio" data-lang="ru" aria-checked="true">Русский</button>
+            <button type="button" role="menuitemradio" data-lang="kk" aria-checked="false">Қазақша</button>
+            <button type="button" role="menuitemradio" data-lang="en" aria-checked="false">English</button>
+          </div>
+        </div>
+        <a class="hide-sm" href="#how" data-i="how">Как заказать</a>
+      </div>
       <a class="logo" href="#top" aria-label="DUÉLLE, на главную" data-ia="aria-label:home">DUÉLLE</a>
       <div class="right">
         <a class="icon-btn" id="igTop" href="https://www.instagram.com/duelle.beauty" target="_blank" rel="noopener" aria-label="Instagram">
@@ -862,12 +880,16 @@ function applyLang(l){
   document.documentElement.lang=l;document.title=t("title");
   document.querySelectorAll("[data-i]").forEach(function(el){el.innerHTML=t(el.getAttribute("data-i"))});
   document.querySelectorAll("[data-ia]").forEach(function(el){el.getAttribute("data-ia").split(";").forEach(function(pair){var q=pair.split(":");el.setAttribute(q[0],t(q[1]))})});
-  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l)});
+  document.querySelectorAll("#langMenu button").forEach(function(b){b.setAttribute("aria-checked",b.dataset.lang===l)});$("langCode").textContent={ru:"RU",kk:"KZ",en:"EN"}[l];
   buildProducts();
   renderGrid("claw","gridClaws");renderGrid("brush","gridBrushes");renderStones();renderDuo();setTab(curTab);renderCart();
   if(!$("pd").hidden&&cur.id){applyProduct(PRODUCTS[cur.id]);renderSwatches();$("addBtn").textContent=editIdx!=null?t("saveChanges"):t("addCart")}
 }
-document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){applyLang(b.dataset.lang)})});
+function langMenu(open){$("langMenu").hidden=!open;$("langBtn").setAttribute("aria-expanded",open)}
+$("langBtn").addEventListener("click",function(e){e.stopPropagation();langMenu($("langMenu").hidden)});
+document.querySelectorAll("#langMenu button").forEach(function(b){b.addEventListener("click",function(){applyLang(b.dataset.lang);langMenu(false);$("langBtn").focus()})});
+document.addEventListener("click",function(e){if(!e.target.closest(".lang-wrap"))langMenu(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("langMenu").hidden){langMenu(false);$("langBtn").focus()}});
 applyLang(LANG);
 </script>
 </body>
