@@ -110,13 +110,6 @@ section{padding:96px 0 0}
 @media(max-width:700px){.sub-head{margin-top:64px}}
 /* ===== Новинки ===== */
 .news{margin-bottom:96px}
-.news-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,36px)}
-.news-head .ln{height:1px;background:linear-gradient(90deg,transparent,#C9A35A);transform:scaleX(0);transform-origin:right;transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .2s}
-.news-head .ln.r{background:linear-gradient(90deg,#C9A35A,transparent);transform-origin:left}
-.news.in .news-head .ln{transform:scaleX(1)}
-.shine{font:italic 400 clamp(46px,7vw,84px)/1 var(--serif);letter-spacing:.02em;background:linear-gradient(100deg,#B88A3E 0%,#E9CF8E 22%,#FFF3D2 32%,#E9CF8E 42%,#B88A3E 60%,#E9CF8E 80%,#B88A3E 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;padding:0 .08em .1em}
-@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
-.news-sub{text-align:center;color:rgba(251,247,243,.7);font-size:15px;max-width:48ch;margin:18px auto 48px}
 .news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
 .nc{display:grid;gap:22px;opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
 .news.in .nc{opacity:1;transform:none}
@@ -147,7 +140,7 @@ section{padding:96px 0 0}
 .nc .cd[aria-pressed="true"]{outline-color:#E9CF8E}
 .fld .lbl .cd-name,#colName{font:400 15px/1.3 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)}
 @media(max-width:760px){.news-grid{grid-template-columns:1fr;gap:56px}.nc .btn{justify-self:stretch}.news{margin-bottom:72px}}
-@media(prefers-reduced-motion:reduce){.shine{animation:none}.nc{opacity:1;transform:none}.news-head .ln{transform:none}.nc .ph::after{display:none}}
+@media(prefers-reduced-motion:reduce){.nc{opacity:1;transform:none}.nc .ph::after{display:none}}
 .card .ph img{width:100%;height:100%;object-fit:contain;transition:transform .7s ease}
 .card:hover .ph img{transform:scale(1.05)}
 .card .quick{position:absolute;left:12px;right:12px;bottom:12px;padding:13px;background:rgba(251,247,243,.95);color:var(--wine);font:400 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-align:center;opacity:0;transform:translateY(8px);transition:.3s}
@@ -420,8 +413,11 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
     <span id="news" class="anchor"></span>
     <div class="wrap">
       <div class="news" id="newsBlock">
-        <div class="news-head"><span class="ln"></span><h2 class="shine">Новинки</h2><span class="ln r"></span></div>
-        <p class="news-sub">Двухъярусные косметички с вашим именем: два отделения на молнии, съёмный органайзер и резинка для кистей.</p>
+        <div class="shop-head">
+          <p class="eyebrow orn"><svg class="fl sm" aria-hidden="true"><use href="#flake"/></svg> Новинки <svg class="fl sm" aria-hidden="true"><use href="#flake"/></svg></p>
+          <h2>Двухъярусные косметички</h2>
+          <p>Два отделения на молнии, съёмный органайзер и резинка для кистей. Добавим ваше имя или инициалы.</p>
+        </div>
         <div class="news-grid" id="newsGrid"></div>
       </div>
       <span id="claws" class="anchor" style="position:static;display:block"></span><span id="brushes" class="anchor" style="position:static;display:block"></span>
