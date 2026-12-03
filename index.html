@@ -112,19 +112,23 @@ section{padding:96px 0 0}
 .duo-wrap .duo-title{display:grid;gap:12px;margin-bottom:40px}
 .duo-wrap .duo-title h3{font:400 clamp(30px,4vw,44px)/1.1 var(--serif)}
 .duo-wrap .duo-title p:last-child{color:var(--muted);max-width:52ch}
-.duo-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.duo-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 18px}
 .duo-card{display:grid;gap:20px;align-content:start}
 .duo-card .ph{position:relative;display:block;width:100%;aspect-ratio:1/1;background:#F2EEEA;border:0;padding:0;cursor:pointer;overflow:hidden}
 .duo-card .ph img{width:100%;height:100%;object-fit:contain;transition:transform .7s ease}
 .duo-card .ph:hover img{transform:scale(1.04)}
-.duo-card .di{display:grid;gap:14px}
+.duo-card .di{display:flex;flex-direction:column;gap:14px;height:100%}
+.duo-card .di .btn{margin-top:auto}
+.duo-card{grid-template-rows:auto 1fr}
 .duo-card .di>*{margin:0}
 .duo-card .eyebrow{display:flex;align-items:center;gap:10px}
+.duo-card .cd{width:34px;height:34px}
 .duo-card .eyebrow i{width:10px;height:10px;border-radius:50%;background:var(--hw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
-.duo-card h4{font:400 clamp(24px,2.6vw,32px)/1.15 var(--serif)}
+.duo-card h4{font:400 22px/1.15 var(--serif)}
 .duo-card .pr{font:400 22px/1 var(--serif);color:var(--wine)}
 .duo-card .btn{justify-self:start}
-@media(max-width:760px){.duo-cards{grid-template-columns:1fr;gap:56px}.duo-card .btn{justify-self:stretch}}
+@media(max-width:900px){.duo-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.duo-cards{gap:28px 12px}.duo-card{gap:12px}.duo-card .di{gap:10px}.duo-card h4{font-size:18px}.duo-card .eyebrow{font-size:9px;letter-spacing:.16em;gap:6px}.duo-card .eyebrow i{width:8px;height:8px;flex:none}.duo-card .pr{font-size:17px}.duo-card .fld{gap:8px}.duo-card .lbl{font-size:9px;letter-spacing:.14em}.duo-card .cd-name{font-size:13px!important}.duo-card .cdots{gap:5px}.duo-card .cd{width:22px;height:22px;outline-offset:2px}.duo-card .cnt{display:none}.duo-card .btn{justify-self:stretch;min-height:40px;padding:0 8px;font-size:10px;letter-spacing:.16em}}
 .cdots{display:flex;flex-wrap:wrap;gap:10px}
 .cd{width:44px;height:44px;border-radius:50%;padding:0;border:0;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);position:relative;outline:1px solid transparent;outline-offset:3px}
 .cd[aria-pressed="true"]{outline:1.5px solid var(--wine)}
@@ -615,7 +619,7 @@ function renderDuo(){
   $("duoCards").innerHTML=GROUPS.map(function(g){var p=PRODUCTS[duoSel[g.hw]];
     return '<article class="duo-card" data-g="'+g.hw+'" style="--hw:'+(g.hw==="gold"?"#C9A35A":"#C8C8CC")+'">'+
       '<button type="button" class="ph" data-open aria-label="Открыть '+esc(p.title)+'"><img src="'+p.img+'" alt="'+esc(p.title)+'"></button>'+
-      '<div class="di"><p class="eyebrow"><i></i>'+g.title+' · '+cw(g.ids.length)+'</p><h4>Двухъярусная косметичка</h4>'+(priceLabel(p)?'<p class="pr">'+priceLabel(p)+'</p>':'')+
+      '<div class="di"><p class="eyebrow"><i></i>'+g.title+'<span class="cnt"> · '+cw(g.ids.length)+'</span></p><h4>Двухъярусная косметичка</h4>'+(priceLabel(p)?'<p class="pr">'+priceLabel(p)+'</p>':'')+
       '<div class="fld"><span class="lbl">Цвет: <span class="cd-name">'+esc(p.name)+'</span></span><div class="cdots">'+dots(p.id)+'</div></div>'+
       '<button type="button" class="btn" data-open>Выбрать</button></div></article>';
   }).join("");
