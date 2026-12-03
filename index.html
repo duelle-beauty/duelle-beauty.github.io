@@ -108,21 +108,46 @@ section{padding:96px 0 0}
 .sub-head h3{font:400 clamp(30px,4vw,44px)/1.1 var(--serif);margin-top:10px}
 .sub-head p{max-width:46ch;color:var(--muted)}
 @media(max-width:700px){.sub-head{margin-top:64px}}
-.duo-card{margin-top:88px;padding-top:56px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.duo-card .ph{position:relative;display:block;width:100%;aspect-ratio:1/1;background:#F2EEEA;border:0;padding:0;cursor:pointer;overflow:hidden}
-.duo-card .ph img{width:100%;height:100%;object-fit:contain;transition:opacity .25s ease,transform .7s ease}
-.duo-card .ph:hover img{transform:scale(1.04)}
-.duo-card .di{display:grid;gap:18px;align-content:center}
-.duo-card h3{font:400 clamp(30px,3.6vw,44px)/1.1 var(--serif)}
-.duo-card .pr{font:400 24px/1 var(--serif);color:var(--wine)}
-.duo-card .lead2{color:var(--muted);max-width:44ch}
-.duo-card .btn{justify-self:start}
+/* ===== Новинки ===== */
+.news{margin-bottom:96px}
+.news-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,36px)}
+.news-head .ln{height:1px;background:linear-gradient(90deg,transparent,#C9A35A);transform:scaleX(0);transform-origin:right;transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .2s}
+.news-head .ln.r{background:linear-gradient(90deg,#C9A35A,transparent);transform-origin:left}
+.news.in .news-head .ln{transform:scaleX(1)}
+.shine{font:italic 400 clamp(46px,7vw,84px)/1 var(--serif);letter-spacing:.02em;background:linear-gradient(100deg,#B88A3E 0%,#E9CF8E 22%,#FFF3D2 32%,#E9CF8E 42%,#B88A3E 60%,#E9CF8E 80%,#B88A3E 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;padding:0 .08em .1em}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+.news-sub{text-align:center;color:rgba(251,247,243,.7);font-size:15px;max-width:48ch;margin:18px auto 48px}
+.news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.nc{display:grid;gap:22px;opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.news.in .nc{opacity:1;transform:none}
+.news.in .nc:nth-child(2){transition-delay:.18s}
+.nc .ph{position:relative;display:block;width:100%;aspect-ratio:1/1;background:#F2EEEA;border:0;padding:0;cursor:pointer;overflow:hidden}
+.nc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .9s ease,transform 1.2s ease}
+.nc .ph img.b{opacity:0}
+.nc .ph:hover img{transform:scale(1.04)}
+.nc .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);transform:translateX(-120%);pointer-events:none}
+.news.in .nc .ph::after{animation:glint 1.6s ease 1s 1 both}
+.nc:nth-child(2) .ph::after{animation-delay:1.3s!important}
+@keyframes glint{to{transform:translateX(120%)}}
+.nc .tag{position:absolute;top:16px;left:16px;z-index:2;padding:8px 12px;background:var(--wine);color:var(--ivory);font:400 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+.nc .di{display:grid;gap:14px}
+.nc .eyebrow{color:#C9A9A0;display:flex;align-items:center;gap:10px}
+.nc .eyebrow i{width:10px;height:10px;border-radius:50%;background:var(--hw);box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.nc h3{font:400 clamp(26px,3vw,36px)/1.1 var(--serif);color:var(--ivory)}
+.nc .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.nc .pr{font:400 24px/1 var(--serif);color:var(--rose)}
+.nc .cname{font-size:15px;color:rgba(251,247,243,.85)}
+.nc .cname b{font-weight:400;color:var(--ivory)}
+.nc .btn{justify-self:start}
 .cdots{display:flex;flex-wrap:wrap;gap:10px}
-.cd{width:44px;height:44px;border-radius:50%;padding:0;border:0;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);position:relative;outline:1px solid transparent;outline-offset:3px}
-.cd::after{content:"";position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:var(--hw);border:2px solid var(--ivory)}
+.cd{width:44px;height:44px;border-radius:50%;padding:0;border:0;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);outline:1px solid transparent;outline-offset:3px;transition:transform .25s}
+.cd:hover{transform:scale(1.08)}
 .cd[aria-pressed="true"]{outline:1.5px solid var(--wine)}
+.nc .cd{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.nc .cd[aria-pressed="true"]{outline-color:#E9CF8E}
 .fld .lbl .cd-name,#colName{font:400 15px/1.3 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)}
-@media(max-width:760px){.duo-card{grid-template-columns:1fr}.duo-card .btn{justify-self:stretch}}
+@media(max-width:760px){.news-grid{grid-template-columns:1fr;gap:56px}.nc .btn{justify-self:stretch}.news{margin-bottom:72px}}
+@media(prefers-reduced-motion:reduce){.shine{animation:none}.nc{opacity:1;transform:none}.news-head .ln{transform:none}.nc .ph::after{display:none}}
 .card .ph img{width:100%;height:100%;object-fit:contain;transition:transform .7s ease}
 .card:hover .ph img{transform:scale(1.05)}
 .card .quick{position:absolute;left:12px;right:12px;bottom:12px;padding:13px;background:rgba(251,247,243,.95);color:var(--wine);font:400 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-align:center;opacity:0;transform:translateY(8px);transition:.3s}
@@ -347,6 +372,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
       </div>
     </div>
     <nav class="cats" aria-label="Разделы">
+      <a href="#news">Новинки</a>
       <a href="#claws" data-go="claw">Крабики</a>
       <a href="#brushes" data-go="brush">Расчёски</a>
       <a href="#bags">Косметички</a>
@@ -391,8 +417,14 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
   </div>
 
   <section class="shop" id="catalog">
-    <span id="claws" class="anchor"></span><span id="brushes" class="anchor"></span>
+    <span id="news" class="anchor"></span>
     <div class="wrap">
+      <div class="news" id="newsBlock">
+        <div class="news-head"><span class="ln"></span><h2 class="shine">Новинки</h2><span class="ln r"></span></div>
+        <p class="news-sub">Двухъярусные косметички с вашим именем: два отделения на молнии, съёмный органайзер и резинка для кистей.</p>
+        <div class="news-grid" id="newsGrid"></div>
+      </div>
+      <span id="claws" class="anchor" style="position:static;display:block"></span><span id="brushes" class="anchor" style="position:static;display:block"></span>
       <div class="shop-head">
         <p class="eyebrow orn"><svg class="fl sm" aria-hidden="true"><use href="#flake"/></svg> Каталог <svg class="fl sm" aria-hidden="true"><use href="#flake"/></svg></p>
         <h2>Выберите основу</h2>
@@ -415,7 +447,6 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
         <p>Крокодиловое тиснение, золотая фурнитура и шильдик с вашими инициалами. Внутри мягкая отделка и 4 отделения.</p>
       </div>
       <div class="grid bags" id="gridBags"></div>
-      <div class="duo-card" id="duoCard"></div>
     </div>
   </section>
 
@@ -595,23 +626,45 @@ try{var ps=localStorage.getItem("duelle_stone");if(ps!==null&&STONES[+ps])picked
 renderStones();
 $("gridStones").addEventListener("click",function(e){var b=e.target.closest(".stone");if(!b)return;picked=+b.dataset.s;cur.stone=picked;try{localStorage.setItem("duelle_stone",picked)}catch(e){}renderStones();toast("Цвет «"+STONES[picked].toLowerCase()+"» выбран",true)});
 
-/* ===== Двухъярусные: одна карточка, все цвета ===== */
-var duoSel="duo-"+DUO[0].key;
+/* ===== Новинки: две карточки (золото / серебро), выбор цвета ===== */
+var GROUPS=[{hw:"gold",title:"Золотая фурнитура"},{hw:"silver",title:"Серебряная фурнитура"}];
+var duoSel={},duoAuto={};
+GROUPS.forEach(function(g){g.ids=LIST.duo.filter(function(id){return PRODUCTS[id].hw===g.hw});duoSel[g.hw]=g.ids[0];duoAuto[g.hw]=true});
 function hwName(p){return p.hw==="gold"?"золотая фурнитура":"серебряная фурнитура"}
-function dots(sel){return LIST.duo.map(function(id){var q=PRODUCTS[id];return '<button type="button" class="cd" data-k="'+id+'" style="--c:'+q.c+';--hw:'+(q.hw==="gold"?"#C9A35A":"#C8C8CC")+'" aria-pressed="'+(id===sel)+'" aria-label="'+esc(q.name)+'" title="'+esc(q.name)+'"></button>'}).join("")}
-function renderDuo(){
-  var p=PRODUCTS[duoSel];
-  $("duoCard").innerHTML='<button type="button" class="ph" data-open aria-label="Открыть '+esc(p.title)+'"><img id="duoImg" src="'+p.img+'" alt="'+esc(p.title)+'"></button>'+
-    '<div class="di"><p class="eyebrow">Новинка · '+LIST.duo.length+' цветов</p><h3>Двухъярусная косметичка</h3>'+(priceLabel(p)?'<p class="pr">'+priceLabel(p)+'</p>':'')+
-    '<p class="lead2">Два отделения на молнии, съёмный органайзер и резинка для кистей. Выберите цвет, а имя или инициалы добавим тиснением.</p>'+
-    '<div class="fld"><span class="lbl">Цвет: <span class="cd-name">'+esc(p.name)+' · '+hwName(p)+'</span></span><div class="cdots">'+dots(duoSel)+'</div></div>'+
-    '<button type="button" class="btn" data-open>Выбрать</button></div>';
+function cw(n){return n+" "+(n%10===1&&n%100!==11?"цвет":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"цвета":"цветов")}
+function dots(sel){var hw=PRODUCTS[sel].hw;return LIST.duo.filter(function(id){return PRODUCTS[id].hw===hw}).map(function(id){var q=PRODUCTS[id];return '<button type="button" class="cd" data-k="'+id+'" style="--c:'+q.c+'" aria-pressed="'+(id===sel)+'" aria-label="'+esc(q.name)+'" title="'+esc(q.name)+'"></button>'}).join("")}
+function renderNews(){
+  $("newsGrid").innerHTML=GROUPS.map(function(g){var p=PRODUCTS[duoSel[g.hw]];
+    return '<article class="nc" data-g="'+g.hw+'" style="--hw:'+(g.hw==="gold"?"#C9A35A":"#C8C8CC")+'">'+
+      '<button type="button" class="ph" data-open aria-label="Открыть '+esc(p.title)+'"><span class="tag">Новинка</span><img class="a" src="'+p.img+'" alt="'+esc(p.title)+'"><img class="b" src="'+p.img+'" alt=""></button>'+
+      '<div class="di"><p class="eyebrow"><i></i>'+g.title+' · '+cw(g.ids.length)+'</p>'+
+      '<div class="row"><h3>Двухъярусная косметичка</h3>'+(priceLabel(p)?'<span class="pr">'+priceLabel(p)+'</span>':'')+'</div>'+
+      '<p class="cname">Цвет: <b>'+esc(p.name)+'</b></p><div class="cdots">'+dots(p.id)+'</div>'+
+      '<button type="button" class="btn light" data-open>Выбрать</button></div></article>';
+  }).join("");
 }
-$("duoCard").addEventListener("click",function(e){
-  var d=e.target.closest(".cd");if(d){duoSel=d.dataset.k;renderDuo();return}
-  var o=e.target.closest("[data-open]");if(o)openProduct(duoSel,o);
+function showDuo(hw,id){
+  duoSel[hw]=id;var card=document.querySelector('.nc[data-g="'+hw+'"]');if(!card)return;var p=PRODUCTS[id];
+  var a=card.querySelector("img.a"),b=card.querySelector("img.b");
+  b.src=p.img;b.style.opacity=1;a.style.opacity=0;b.classList.replace("b","t");a.classList.replace("a","b");b.classList.replace("t","a");b.alt=p.title;a.alt="";
+  card.querySelector(".cname b").textContent=p.name;
+  card.querySelectorAll(".cd").forEach(function(d){d.setAttribute("aria-pressed",d.dataset.k===id)});
+}
+renderNews();
+$("newsGrid").addEventListener("click",function(e){
+  var card=e.target.closest(".nc");if(!card)return;var hw=card.dataset.g;
+  var d=e.target.closest(".cd");if(d){duoAuto[hw]=false;showDuo(hw,d.dataset.k);return}
+  if(e.target.closest("[data-open]")){duoAuto[hw]=false;openProduct(duoSel[hw],e.target.closest("[data-open]"))}
 });
-renderDuo();
+(function(){
+  var nb=$("newsBlock"),reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!("IntersectionObserver" in window)){nb.classList.add("in");return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){nb.classList.add("in");io.disconnect()}})},{threshold:.15});io.observe(nb);
+  LIST.duo.forEach(function(id){var i=new Image();i.src=PRODUCTS[id].img});
+  if(reduce)return;
+  setInterval(function(){if(!nb.classList.contains("in")||document.hidden||!$("pd").hidden)return;
+    GROUPS.forEach(function(g){if(!duoAuto[g.hw])return;var i=g.ids.indexOf(duoSel[g.hw]);showDuo(g.hw,g.ids[(i+1)%g.ids.length])})},3600);
+})();
 
 /* ===== Окно товара ===== */
 var cur={id:null,stone:0,qty:1,view:0},lastFocus=null;
@@ -645,7 +698,7 @@ function applyProduct(p){
   if(isDuo){$("colName").textContent=p.name+" · "+hwName(p);$("colSw").innerHTML=dots(p.id)}
   renderMedia();
 }
-$("colSw").addEventListener("click",function(e){var d=e.target.closest(".cd");if(!d)return;cur.id=d.dataset.k;cur.view=0;duoSel=cur.id;applyProduct(PRODUCTS[cur.id]);renderDuo()});
+$("colSw").addEventListener("click",function(e){var d=e.target.closest(".cd");if(!d)return;cur.id=d.dataset.k;cur.view=0;var q=PRODUCTS[cur.id];duoAuto[q.hw]=false;applyProduct(q);showDuo(q.hw,cur.id)});
 function renderMedia(){
   var p=PRODUCTS[cur.id];var src=p.views?p.views[cur.view]:p.img;
   $("pdImg").src=src;$("pdImg").alt=p.title;
