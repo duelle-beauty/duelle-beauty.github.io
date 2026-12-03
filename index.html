@@ -14,7 +14,8 @@
   --serif:"Cormorant Garamond","Times New Roman",serif; --sans:"Jost","Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:120px}
+html{scroll-behavior:smooth;scroll-padding-top:120px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
 body{margin:0;background:var(--ivory);color:var(--ink);font:300 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -52,6 +53,11 @@ nav.cats::-webkit-scrollbar{display:none}
 nav.cats a{flex:none;font:400 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--ink);padding:6px 0;border-bottom:1px solid transparent}
 nav.cats a:hover{border-color:var(--wine);color:var(--wine)}
 .hide-sm{display:inline}
+.bar .left{display:flex;align-items:center;gap:18px;min-width:0}
+.lang{display:flex;align-items:center;gap:2px}
+.lang button{min-width:32px;height:32px;padding:0 4px;background:none;border:0;border-bottom:1px solid transparent;cursor:pointer;font:400 11px/1 var(--sans);letter-spacing:.14em;color:var(--muted)}
+.lang button[aria-pressed="true"]{color:var(--wine);border-bottom-color:var(--wine)}
+.lang button:hover{color:var(--wine)}
 @media(max-width:700px){.hide-sm{display:none}.logo{font-size:24px}.bar{height:62px}nav.cats{gap:2px 18px;padding-bottom:10px}nav.cats a{letter-spacing:.14em;font-size:10.5px}.bar .left{font-size:9.5px;letter-spacing:.12em}}
 
 /* hero */
@@ -345,59 +351,60 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
 .toast{position:fixed;z-index:60;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.3s;background:var(--ink);color:var(--ivory);padding:14px 16px 14px 22px;display:flex;align-items:center;gap:18px;font-size:14px;max-width:calc(100% - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast button{background:none;border:0;border-bottom:1px solid var(--rose);color:var(--rose);font:400 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:6px 0;cursor:pointer}
+@media(max-width:380px){.logo{font-size:20px;letter-spacing:.26em;padding-left:.26em}.icon-btn{min-width:36px;padding:0 2px}.lang button{min-width:26px;font-size:10px;letter-spacing:.08em}.tm{gap:8px}.tm div{min-width:40px}.tm b{font-size:28px}.tm .sep{font-size:24px}.tm span{font-size:9px;letter-spacing:.12em}.duo-card .cd{width:19px;height:19px}.duo-card .cdots{gap:4px}.hero .copy{padding-left:18px;padding-right:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="flake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2M6.1 8.6l-2.7-.2M6.1 8.6L5 6.1M17.9 15.4l1.1 2.5M17.9 15.4l2.7.2M6.1 15.4l-2.7.2M6.1 15.4L5 17.9M17.9 8.6l1.1-2.5M17.9 8.6l2.7-.2"/><circle cx="12" cy="12" r="1.3"/></g></symbol></defs></svg>
 
-<div class="announce"><span class="orn"><svg class="fl sm" aria-hidden="true"><use href="#flake"/></svg> Новогодние предзаказы открыты · изготовление 1,5–2 недели <svg class="fl sm" aria-hidden="true"><use href="#flake"/></svg></span></div>
+<div class="announce"><span class="orn"><svg class="fl sm" aria-hidden="true"><use href="#flake"/></svg> <span data-i="announce">Новогодние предзаказы открыты · изготовление 1,5–2 недели</span> <svg class="fl sm" aria-hidden="true"><use href="#flake"/></svg></span></div>
 
 <header class="site">
   <div class="wrap">
     <div class="bar">
-      <div class="left"><a href="#how">Как заказать</a></div>
-      <a class="logo" href="#top" aria-label="DUÉLLE, на главную">DUÉLLE</a>
+      <div class="left"><div class="lang" role="group" aria-label="Язык · Тіл · Language"><button type="button" data-lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="kk" aria-pressed="false">KZ</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="hide-sm" href="#how" data-i="how">Как заказать</a></div>
+      <a class="logo" href="#top" aria-label="DUÉLLE, на главную" data-ia="aria-label:home">DUÉLLE</a>
       <div class="right">
         <a class="icon-btn" id="igTop" href="https://www.instagram.com/duelle.beauty" target="_blank" rel="noopener" aria-label="Instagram">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>
         </a>
         <button class="icon-btn" id="cartBtn" type="button" aria-label="Корзина">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
-          <span class="hide-sm">Корзина</span>
+          <span class="hide-sm" data-i="cart">Корзина</span>
           <span class="count" id="cartCount" hidden>0</span>
         </button>
       </div>
     </div>
-    <nav class="cats" aria-label="Разделы">
-      <a href="#claws" data-go="claw">Крабики</a>
-      <a href="#brushes" data-go="brush">Расчёски</a>
-      <a href="#bags">Косметички</a>
-      <a href="#stones">Стразы</a>
-      <a href="#works">Наши работы</a>
+    <nav class="cats" aria-label="Разделы" data-ia="aria-label:sections">
+      <a href="#claws" data-go="claw" data-i="claws">Крабики</a>
+      <a href="#brushes" data-go="brush" data-i="brushes">Расчёски</a>
+      <a href="#bags" data-i="bags">Косметички</a>
+      <a href="#stones" data-i="stonesNav">Стразы</a>
+      <a href="#works" data-i="works">Наши работы</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
   <div class="hero">
-    <div class="art"><img src="img/winter.jpg" alt="Иллюстрация: девушка в шубе с пакетом DUÉLLE у зимней витрины бутика" width="1161" height="1355"></div>
+    <div class="art"><img src="img/winter.jpg" alt="Иллюстрация: девушка в шубе с пакетом DUÉLLE у зимней витрины бутика" data-ia="alt:heroAlt" width="1161" height="1355"></div>
     <div class="copy">
       <div class="snow" id="snow"></div>
-      <p class="eyebrow orn"><svg class="fl sm" aria-hidden="true"><use href="#flake"/></svg> Новогодняя коллекция</p>
-      <h1>Подарок, в&nbsp;котором <em>её&nbsp;имя</em></h1>
-      <p class="lead">Крабики, расчёски и косметички, которые мы делаем вручную под каждый заказ. Имя выкладываем кристаллами, а подарок приезжает в фирменной коробке DUÉLLE.</p>
+      <p class="eyebrow orn"><svg class="fl sm" aria-hidden="true"><use href="#flake"/></svg> <span data-i="heroEyebrow">Новогодняя коллекция</span></p>
+      <h1 data-i="heroH1">Подарок, в&nbsp;котором <em>её&nbsp;имя</em></h1>
+      <p class="lead" data-i="heroLead">Крабики, расчёски и косметички, которые мы делаем вручную под каждый заказ. Имя выкладываем кристаллами, а подарок приезжает в фирменной коробке DUÉLLE.</p>
       <div class="acts">
-        <a class="btn light" href="#catalog">Выбрать подарок</a>
-        <a class="btn ghost-light" href="#how">Как заказать</a>
+        <a class="btn light" href="#catalog" data-i="chooseGift">Выбрать подарок</a>
+        <a class="btn ghost-light" href="#how" data-i="how">Как заказать</a>
       </div>
       <div class="timer" aria-live="off">
-        <p class="eyebrow"><svg class="fl sm" aria-hidden="true"><use href="#flake"/></svg> До конца новогодней коллекции</p>
+        <p class="eyebrow"><svg class="fl sm" aria-hidden="true"><use href="#flake"/></svg> <span data-i="timerEyebrow">До конца новогодней коллекции</span></p>
         <div class="tm" id="tm">
-          <div><b id="tD">00</b><span>дней</span></div><div class="sep">·</div>
-          <div><b id="tH">00</b><span>часов</span></div><div class="sep">·</div>
-          <div><b id="tM">00</b><span>минут</span></div><div class="sep">·</div>
-          <div><b id="tS">00</b><span>секунд</span></div>
+          <div><b id="tD">00</b><span data-i="days">дней</span></div><div class="sep">·</div>
+          <div><b id="tH">00</b><span data-i="hours">часов</span></div><div class="sep">·</div>
+          <div><b id="tM">00</b><span data-i="mins">минут</span></div><div class="sep">·</div>
+          <div><b id="tS">00</b><span data-i="secs">секунд</span></div>
         </div>
       </div>
     </div>
@@ -406,9 +413,9 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
   <div class="promises">
     <div class="wrap">
       <ul>
-        <li><b>Имя из кристаллов</b><span>выкладываем вручную</span></li>
-        <li><b>Фирменная коробка</b><span>готово к вручению</span></li>
-        <li><b>Предзаказ</b><span>1,5–2 недели</span></li>
+        <li><b data-i="p1b">Имя из кристаллов</b><span data-i="p1s">выкладываем вручную</span></li>
+        <li><b data-i="p2b">Фирменная коробка</b><span data-i="p2s">готово к вручению</span></li>
+        <li><b data-i="p3b">Предзаказ</b><span data-i="p3s">1,5–2 недели</span></li>
       </ul>
     </div>
   </div>
@@ -417,13 +424,13 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
     <span id="claws" class="anchor"></span><span id="brushes" class="anchor"></span>
     <div class="wrap">
       <div class="shop-head">
-        <p class="eyebrow orn"><svg class="fl sm" aria-hidden="true"><use href="#flake"/></svg> Каталог <svg class="fl sm" aria-hidden="true"><use href="#flake"/></svg></p>
-        <h2>Выберите основу</h2>
-        <p>Имя мы выложим кристаллами выбранного цвета. Нажмите на изделие, чтобы оформить его.</p>
+        <p class="eyebrow orn"><svg class="fl sm" aria-hidden="true"><use href="#flake"/></svg> <span data-i="catalog">Каталог</span> <svg class="fl sm" aria-hidden="true"><use href="#flake"/></svg></p>
+        <h2 data-i="catalogH2">Выберите основу</h2>
+        <p data-i="catalogP">Имя мы выложим кристаллами выбранного цвета. Нажмите на изделие, чтобы оформить его.</p>
         <p class="tab-price" id="tabPrice" aria-live="polite">Любой крабик с именем · <b>6 500 ₸</b></p>
-        <div class="tabs" role="tablist" aria-label="Категории">
-          <button type="button" role="tab" id="tabClaw" data-tab="claw" aria-selected="true">Крабики</button>
-          <button type="button" role="tab" id="tabBrush" data-tab="brush" aria-selected="false">Расчёски</button>
+        <div class="tabs" role="tablist" aria-label="Категории" data-ia="aria-label:categories">
+          <button type="button" role="tab" id="tabClaw" data-tab="claw" aria-selected="true" data-i="claws">Крабики</button>
+          <button type="button" role="tab" id="tabBrush" data-tab="brush" aria-selected="false" data-i="brushes">Расчёски</button>
         </div>
       </div>
       <div class="grid dark" id="gridClaws" role="tabpanel" aria-labelledby="tabClaw"></div>
@@ -434,13 +441,13 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
   <section id="bags">
     <div class="wrap">
       <div class="duo-wrap">
-        <div class="duo-title"><h2>Двухъярусные косметички</h2><p>Два отделения на молнии, съёмный органайзер и резинка для кистей. Выберите фурнитуру и цвет, а имя или инициалы добавим тиснением.</p></div>
+        <div class="duo-title"><h2 data-i="duoH2">Двухъярусные косметички</h2><p data-i="duoP">Два отделения на молнии, съёмный органайзер и резинка для кистей. Выберите фурнитуру и цвет, а имя или инициалы добавим тиснением.</p></div>
         <div class="duo-cards" id="duoCards"></div>
       </div>
       <div class="croc-wrap">
         <div class="sec-head">
-          <div><p class="eyebrow">Новинка · 3 цвета</p><h2>Косметички с инициалами</h2></div>
-          <p>Крокодиловое тиснение, золотая фурнитура и шильдик с вашими инициалами. Внутри мягкая отделка и 4 отделения.</p>
+          <div><p class="eyebrow" data-i="crocEyebrow">Новинка · 3 цвета</p><h2 data-i="crocH2">Косметички с инициалами</h2></div>
+          <p data-i="crocP">Крокодиловое тиснение, золотая фурнитура и шильдик с вашими инициалами. Внутри мягкая отделка и 4 отделения.</p>
         </div>
         <div class="duo-cards one" id="crocCard"></div>
       </div>
@@ -450,8 +457,8 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
   <section id="stones">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow orn"><svg class="fl sm" aria-hidden="true"><use href="#flake"/></svg> Палитра · 11 цветов</p><h2>Цвета кристаллов</h2></div>
-        <p>Любой цвет подходит к любому крабику и расчёске. Выберите цвет здесь или при оформлении изделия.</p>
+        <div><p class="eyebrow orn"><svg class="fl sm" aria-hidden="true"><use href="#flake"/></svg> <span data-i="stonesEyebrow">Палитра · 11 цветов</span></p><h2 data-i="stonesH2">Цвета кристаллов</h2></div>
+        <p data-i="stonesP">Любой цвет подходит к любому крабику и расчёске. Выберите цвет здесь или при оформлении изделия.</p>
       </div>
       <div class="stones" id="gridStones"></div>
       <p class="stone-note" id="stoneNote" aria-live="polite"></p>
@@ -461,15 +468,15 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
   <div class="band" id="works">
     <div class="wrap">
       <div>
-        <p class="eyebrow orn"><svg class="fl sm" aria-hidden="true"><use href="#flake"/></svg> Наши работы</p>
-        <h2 style="margin-top:12px">Так выглядит <em>готовый</em> подарок</h2>
-        <p>Каждое имя мы выкладываем вручную, кристалл за кристаллом. Перед работой согласуем с вами написание и расположение.</p>
-        <p style="margin-top:28px"><a class="link" href="https://www.instagram.com/duelle.beauty" target="_blank" rel="noopener">Больше работ в Instagram</a></p>
+        <p class="eyebrow orn"><svg class="fl sm" aria-hidden="true"><use href="#flake"/></svg> <span data-i="works">Наши работы</span></p>
+        <h2 style="margin-top:12px" data-i="worksH2">Так выглядит <em>готовый</em> подарок</h2>
+        <p data-i="worksP">Каждое имя мы выкладываем вручную, кристалл за кристаллом. Перед работой согласуем с вами написание и расположение.</p>
+        <p style="margin-top:28px"><a class="link" href="https://www.instagram.com/duelle.beauty" target="_blank" rel="noopener" data-i="moreIg">Больше работ в Instagram</a></p>
       </div>
       <div class="works">
-        <img src="img/pink.jpg" alt="Розовая расчёска и крабик с именем из розовых кристаллов" loading="lazy">
-        <img src="img/white.jpg" alt="Молочный и черепаховый крабики с именами на бокалах" loading="lazy">
-        <img src="img/collage.jpg" alt="Черепаховый набор: крабик с именем и расчёска с гравировкой" loading="lazy">
+        <img src="img/pink.jpg" alt="Розовая расчёска и крабик с именем из розовых кристаллов" data-ia="alt:alt1" loading="lazy">
+        <img src="img/white.jpg" alt="Молочный и черепаховый крабики с именами на бокалах" data-ia="alt:alt2" loading="lazy">
+        <img src="img/collage.jpg" alt="Черепаховый набор: крабик с именем и расчёска с гравировкой" data-ia="alt:alt3" loading="lazy">
       </div>
     </div>
   </div>
@@ -477,14 +484,14 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
   <section id="how">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Как заказать</p><h2>Пять шагов до подарка</h2></div>
+        <div><p class="eyebrow" data-i="how">Как заказать</p><h2 data-i="howH2">Пять шагов до подарка</h2></div>
       </div>
       <ol class="steps">
-        <li><h3>Выберите изделие</h3><p>Крабик, расчёску или косметичку из коллекций выше.</p></li>
-        <li><h3>Добавьте надпись</h3><p>Имя и цвет кристаллов или инициалы для косметички.</p></li>
-        <li><h3>Соберите корзину</h3><p>Можно добавить сразу несколько подарков для разных людей.</p></li>
-        <li><h3>Оформите заказ</h3><p>Корзина отправится нам в WhatsApp готовым сообщением. Подтверждаем детали и оплату.</p></li>
-        <li><h3>Получите подарок</h3><p>Через 1,5–2 недели в фирменной коробке DUÉLLE.</p></li>
+        <li><h3 data-i="s1h">Выберите изделие</h3><p data-i="s1p">Крабик, расчёску или косметичку из коллекций выше.</p></li>
+        <li><h3 data-i="s2h">Добавьте надпись</h3><p data-i="s2p">Имя и цвет кристаллов или инициалы для косметички.</p></li>
+        <li><h3 data-i="s3h">Соберите корзину</h3><p data-i="s3p">Можно добавить сразу несколько подарков для разных людей.</p></li>
+        <li><h3 data-i="s4h">Оформите заказ</h3><p data-i="s4p">Корзина отправится нам в WhatsApp готовым сообщением. Подтверждаем детали и оплату.</p></li>
+        <li><h3 data-i="s5h">Получите подарок</h3><p data-i="s5p">Через 1,5–2 недели в фирменной коробке DUÉLLE.</p></li>
       </ol>
     </div>
   </section>
@@ -494,20 +501,20 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
   <div class="wrap">
     <div class="col">
       <span class="logo orn">DUÉLLE <svg class="fl lg" aria-hidden="true"><use href="#flake"/></svg></span>
-      <p style="max-width:36ch;margin-top:10px">Крабики, расчёски и косметички с именем. Ручная работа под каждый заказ.</p>
+      <p style="max-width:36ch;margin-top:10px" data-i="footP">Крабики, расчёски и косметички с именем. Ручная работа под каждый заказ.</p>
     </div>
     <div class="col">
-      <h4>Связаться</h4>
+      <h4 data-i="contact">Связаться</h4>
       <a id="waFoot" href="https://wa.me/77089864728" target="_blank" rel="noopener">WhatsApp: +7 708 986 47 28</a>
       <a href="https://www.instagram.com/duelle.beauty" target="_blank" rel="noopener">Instagram: @duelle.beauty</a>
     </div>
     <div class="col">
-      <h4>Покупателям</h4>
-      <a href="#how">Как заказать</a>
-      <p>Работаем по предзаказу</p>
-      <p>Изготовление 1,5–2 недели</p>
+      <h4 data-i="customers">Покупателям</h4>
+      <a href="#how" data-i="how">Как заказать</a>
+      <p data-i="preorderWork">Работаем по предзаказу</p>
+      <p data-i="madeIn">Изготовление 1,5–2 недели</p>
     </div>
-    <p class="fine">© DUÉLLE · Алматы</p>
+    <p class="fine">© DUÉLLE · <span data-i="city">Алматы</span></p>
   </div>
 </footer>
 
@@ -515,7 +522,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
 
 <div class="pd" id="pd" hidden role="dialog" aria-modal="true" aria-labelledby="pdTitle">
   <div class="pd-box">
-    <button class="close" id="pdClose" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <button class="close" id="pdClose" type="button" aria-label="Закрыть" data-ia="aria-label:close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     <div class="pd-media" id="pdMedia">
       <img class="main" id="pdImg" alt="">
       <video class="main" id="pdVid" muted loop playsinline preload="none" poster="img/duo-video.jpg" hidden></video>
@@ -529,11 +536,11 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
       <p class="pd-price" id="pdPrice"></p>
       <p class="pd-desc" id="pdDesc"></p>
       <div class="fld" id="fStone">
-        <span class="lbl">Цвет кристаллов: <span class="sw-name" id="swName"></span></span>
+        <span class="lbl"><span data-i="stoneColour">Цвет кристаллов:</span> <span class="sw-name" id="swName"></span></span>
         <div class="swatches" id="swatches"></div>
       </div>
       <div class="fld" id="fColor" hidden>
-        <span class="lbl">Цвет: <span class="sw-name" id="colName"></span></span>
+        <span class="lbl"><span data-i="colour">Цвет:</span> <span class="sw-name" id="colName"></span></span>
         <div class="cdots" id="colSw"></div>
       </div>
       <div class="fld">
@@ -541,27 +548,27 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
         <input id="pdText" type="text" maxlength="30" autocomplete="off">
       </div>
       <div class="buy">
-        <div class="qty"><button type="button" id="qMinus" aria-label="Меньше">−</button><span id="qVal">1</span><button type="button" id="qPlus" aria-label="Больше">+</button></div>
+        <div class="qty"><button type="button" id="qMinus" aria-label="Меньше" data-ia="aria-label:less">−</button><span id="qVal">1</span><button type="button" id="qPlus" aria-label="Больше" data-ia="aria-label:more">+</button></div>
         <button class="btn" id="addBtn" type="button">Добавить в корзину</button>
       </div>
       <div class="pd-note">
-        <span>Предзаказ · изготовление 1,5–2 недели</span>
-        <span>Перед работой согласуем с вами написание</span>
+        <span data-i="note1">Предзаказ · изготовление 1,5–2 недели</span>
+        <span data-i="note2">Перед работой согласуем с вами написание</span>
       </div>
     </div>
   </div>
 </div>
 
-<aside class="drawer" id="drawer" aria-label="Корзина" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="Корзина" data-ia="aria-label:cart" aria-hidden="true">
   <div class="dr-head">
-    <h3>Корзина</h3>
-    <button class="close" id="drClose" type="button" aria-label="Закрыть корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <h3 data-i="cart">Корзина</h3>
+    <button class="close" id="drClose" type="button" aria-label="Закрыть корзину" data-ia="aria-label:closeCart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   </div>
   <div class="dr-body" id="drBody"></div>
   <div class="dr-foot" id="drFoot"></div>
 </aside>
 
-<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button type="button" id="toastOpen">Корзина</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button type="button" id="toastOpen" data-i="cart">Корзина</button></div>
 
 <script>
 /* ===== Настройки магазина ===== */
@@ -571,72 +578,74 @@ var PRICES = { claw: 6500, brush: 7900, bag: 15500, duo: 17990 };
 /* Подарочный пакет: цена и фото (img: "img/gift-bag.png", когда будет фото) */
 var GIFT = { name: "Подарочный пакет DUÉLLE", price: 990, img: "img/gift-bag.png" };
 
-var CLAWS = ["Черепаховый тёмный","Жемчужная волна","Молочный глянец","Персиковая мозаика","Янтарный черепаховый","Пудровый с блёстками","Розовый мрамор","Розовая мозаика","Розовый жемчуг","Розовый вихрь","Голубой перламутр","Мятно-голубой","Лавандовый мрамор","Серо-голубой с блёстками","Белая мозаика","Ванильный глянец","Золотистая мозаика","Лимонная мозаика"];
-var BRUSHES = ["Перламутровая ракушка","Черепаховая","Розовая мозаика","Радужный перламутр","Голубой перламутр","Лиловый перламутр","Розовый мрамор","Розовый жемчуг","Янтарный мрамор"];
-var STONES = ["Красный","Голубой","Чёрный","Прозрачный","Синий","Зелёный","Нежно-розовый","Фуксия","Розовый","Сиреневый","Фиолетовый"];
-var BAGS = [
-  {key:"bordo",c:"#5A1424",name:"Бордо",desc:"Глубокий винный цвет и золотая фурнитура."},
-  {key:"choco",c:"#3B2320",name:"Шоколад",desc:"Тёплый шоколадный оттенок и золотая фурнитура."},
-  {key:"black",c:"#141214",name:"Чёрная",desc:"Строгая классика и золотая фурнитура."}
-];
+/* ===== Языки: тексты сайта на русском, казахском и английском ===== */
+var I18N={"ru":{"title":"DUÉLLE — подарки с именем","announce":"Новогодние предзаказы открыты · изготовление 1,5–2 недели","how":"Как заказать","cart":"Корзина","home":"DUÉLLE, на главную","sections":"Разделы","claws":"Крабики","brushes":"Расчёски","bags":"Косметички","stonesNav":"Стразы","works":"Наши работы","heroAlt":"Иллюстрация: девушка в шубе с пакетом DUÉLLE у зимней витрины бутика","heroEyebrow":"Новогодняя коллекция","heroH1":"Подарок, в&nbsp;котором <em>её&nbsp;имя</em>","heroLead":"Крабики, расчёски и косметички, которые мы делаем вручную под каждый заказ. Имя выкладываем кристаллами, а подарок приезжает в фирменной коробке DUÉLLE.","chooseGift":"Выбрать подарок","timerEyebrow":"До конца новогодней коллекции","days":"дней","hours":"часов","mins":"минут","secs":"секунд","p1b":"Имя из кристаллов","p1s":"выкладываем вручную","p2b":"Фирменная коробка","p2s":"готово к вручению","p3b":"Предзаказ","p3s":"1,5–2 недели","catalog":"Каталог","catalogH2":"Выберите основу","catalogP":"Имя мы выложим кристаллами выбранного цвета. Нажмите на изделие, чтобы оформить его.","categories":"Категории","anyClaw":"Любой крабик с именем","anyBrush":"Любая расчёска с именем","choose":"Выбрать","duoH2":"Двухъярусные косметички","duoP":"Два отделения на молнии, съёмный органайзер и резинка для кистей. Выберите фурнитуру и цвет, а имя или инициалы добавим тиснением.","crocEyebrow":"Новинка · 3 цвета","crocH2":"Косметички с инициалами","crocP":"Крокодиловое тиснение, золотая фурнитура и шильдик с вашими инициалами. Внутри мягкая отделка и 4 отделения.","stonesEyebrow":"Палитра · 11 цветов","stonesH2":"Цвета кристаллов","stonesP":"Любой цвет подходит к любому крабику и расчёске. Выберите цвет здесь или при оформлении изделия.","stoneHint":"Нажмите на цвет, чтобы выбрать его","stonePicked":"Выбран цвет: <b>{c}</b>. Теперь выберите основу <a href=\"#catalog\">в каталоге</a>","stoneToast":"Цвет «{c}» выбран","worksH2":"Так выглядит <em>готовый</em> подарок","worksP":"Каждое имя мы выкладываем вручную, кристалл за кристаллом. Перед работой согласуем с вами написание и расположение.","moreIg":"Больше работ в Instagram","alt1":"Розовая расчёска и крабик с именем из розовых кристаллов","alt2":"Молочный и черепаховый крабики с именами на бокалах","alt3":"Черепаховый набор: крабик с именем и расчёска с гравировкой","howH2":"Пять шагов до подарка","s1h":"Выберите изделие","s1p":"Крабик, расчёску или косметичку из коллекций выше.","s2h":"Добавьте надпись","s2p":"Имя и цвет кристаллов или инициалы для косметички.","s3h":"Соберите корзину","s3p":"Можно добавить сразу несколько подарков для разных людей.","s4h":"Оформите заказ","s4p":"Корзина отправится нам в WhatsApp готовым сообщением. Подтверждаем детали и оплату.","s5h":"Получите подарок","s5p":"Через 1,5–2 недели в фирменной коробке DUÉLLE.","footP":"Крабики, расчёски и косметички с именем. Ручная работа под каждый заказ.","contact":"Связаться","customers":"Покупателям","preorderWork":"Работаем по предзаказу","madeIn":"Изготовление 1,5–2 недели","city":"Алматы","close":"Закрыть","closeCart":"Закрыть корзину","stoneColour":"Цвет кристаллов:","colour":"Цвет:","nameLbl":"Имя для надписи","nameOrInit":"Имя или инициалы для тиснения","initPlate":"Инициалы на шильдике","phAmina":"Например, Amina","phAS":"Например, A.S","phAminaRu":"Например, Амина","less":"Меньше","more":"Больше","addCart":"Добавить в корзину","saveChanges":"Сохранить изменения","note1":"Предзаказ · изготовление 1,5–2 недели","note2":"Перед работой согласуем с вами написание","other":"другой","otherColour":"Другой цвет","otherChat":"другой, уточню в переписке","saved":"Изменения сохранены","inCart":"{t} в корзине","copied":"Заказ скопирован","cartAria":"Корзина, товаров: {n}","emptyH":"Корзина пока пуста","emptyP":"Выберите крабик, расчёску или косметичку и добавьте имя.","toCollections":"Перейти к коллекциям","view":"Посмотреть","remove":"Удалить","each":"{p} за штуку","fewerBags":"Меньше пакетов","moreBags":"Больше пакетов","add":"Добавить","orderData":"Данные для заказа","yourName":"Ваше имя","cityLbl":"Город","wishes":"Пожелания","totalN":"Итого · {n} шт.","orderWa":"Оформить в WhatsApp","copy":"Скопировать","toIg":"В Instagram","igHint":"Для Instagram скопируйте заказ и вставьте его в Direct","optEmb":"Тиснение: ","optInit":"Инициалы: ","optName":"Имя: ","optStones":"Кристаллы: ","tbc":"уточню","otherTbc":"другой цвет, уточню","msgHello":"Здравствуйте! Хочу оформить предзаказ в DUÉLLE:","msgTotal":"Итого: ","msgName":"Меня зовут: ","msgCity":"Город: ","msgWish":"Пожелания: ","giftName":"Подарочный пакет DUÉLLE","newTag":"Новинка","video":"Видео","photo":"Фото","open":"Открыть","hwGold":"Золотая фурнитура","hwSilver":"Серебряная фурнитура","hwGoldL":"золотая фурнитура","hwSilverL":"серебряная фурнитура","gold":"золото","silver":"серебро","duoName":"Двухъярусная косметичка","crocName":"Косметичка с инициалами","tClaw":"Крабик «{n}»","tBrush":"Расчёска «{n}»","tBag":"Косметичка «{n}»","tDuo":"Двухъярусная косметичка «{n}»","dClaw":"Крабик для волос с именем, выложенным кристаллами выбранного цвета.","dBrush":"Расчёска с гравировкой DUÉLLE на ручке и именем из кристаллов на широкой части.","dCroc":"Кожа с крокодиловым тиснением, шильдик с инициалами, 4 отделения внутри.","dDuo":"Два отделения на молнии, съёмный органайзер и резинка для кистей.","dPatch":"Инициалы на кожаном шильдике.","dNoPatch":"Имя или инициалы золотым тиснением прямо на коже.","clawNames":["Черепаховый тёмный","Жемчужная волна","Молочный глянец","Персиковая мозаика","Янтарный черепаховый","Пудровый с блёстками","Розовый мрамор","Розовая мозаика","Розовый жемчуг","Розовый вихрь","Голубой перламутр","Мятно-голубой","Лавандовый мрамор","Серо-голубой с блёстками","Белая мозаика","Ванильный глянец","Золотистая мозаика","Лимонная мозаика"],"brushNames":["Перламутровая ракушка","Черепаховая","Розовая мозаика","Радужный перламутр","Голубой перламутр","Лиловый перламутр","Розовый мрамор","Розовый жемчуг","Янтарный мрамор"],"stones":["Красный","Голубой","Чёрный","Прозрачный","Синий","Зелёный","Нежно-розовый","Фуксия","Розовый","Сиреневый","Фиолетовый"],"bn_bordo":"Бордо","bd_bordo":"Глубокий винный цвет и золотая фурнитура.","bn_choco":"Шоколад","bd_choco":"Тёплый шоколадный оттенок и золотая фурнитура.","bn_black":"Чёрная","bd_black":"Строгая классика и золотая фурнитура.","bn_burgundy":"Бургунди","bd_burgundy":"Фирменный винный цвет DUÉLLE и золотая фурнитура.","bn_noir":"Нуар","bd_noir":"Чёрная классика с золотыми акцентами.","bn_mokko":"Мокко","bd_mokko":"Глубокий кофейный оттенок и золотая фурнитура.","bn_taupe":"Тауп","bd_taupe":"Спокойный серо-бежевый, который подходит ко всему. Серебряная фурнитура.","bn_pudra":"Пудра","bd_pudra":"Нежный пудрово-розовый и серебряная фурнитура.","bn_sliva":"Слива","bd_sliva":"Тёмная слива с серебряной фурнитурой.","bn_kashtan":"Каштан","bd_kashtan":"Тёплый каштановый оттенок и серебряная фурнитура.","bn_karamel":"Карамель","bd_karamel":"Светлая карамель с серебряной фурнитурой.","bn_onyx":"Оникс","bd_onyx":"Глубокий чёрный и холодное серебро."},"kk":{"title":"DUÉLLE — есімі бар сыйлықтар","announce":"Жаңа жылдық алдын ала тапсырыстар ашық · дайындау 1,5–2 апта","how":"Қалай тапсырыс беру","cart":"Себет","home":"DUÉLLE, басты бетке","sections":"Бөлімдер","claws":"Қысқыштар","brushes":"Тарақтар","bags":"Косметичкалар","stonesNav":"Кристалдар","works":"Біздің жұмыстар","heroAlt":"Иллюстрация: қысқы бутик витринасы жанында DUÉLLE пакеті бар тон киген қыз","heroEyebrow":"Жаңа жылдық коллекция","heroH1":"<em>Оның&nbsp;есімі</em> жазылған сыйлық","heroLead":"Әр тапсырысқа қолмен жасалатын қысқыштар, тарақтар мен косметичкалар. Есімді кристалдармен төсейміз, ал сыйлық DUÉLLE фирмалық қорабында келеді.","chooseGift":"Сыйлық таңдау","timerEyebrow":"Жаңа жылдық коллекцияның аяқталуына дейін","days":"күн","hours":"сағат","mins":"минут","secs":"секунд","p1b":"Кристалдардан есім","p1s":"қолмен төселеді","p2b":"Фирмалық қорап","p2s":"сыйлауға дайын","p3b":"Алдын ала тапсырыс","p3s":"1,5–2 апта","catalog":"Каталог","catalogH2":"Негізді таңдаңыз","catalogP":"Есімді таңдалған түстегі кристалдармен төсейміз. Рәсімдеу үшін бұйымды басыңыз.","categories":"Санаттар","anyClaw":"Есімі бар кез келген қысқыш","anyBrush":"Есімі бар кез келген тарақ","choose":"Таңдау","duoH2":"Екі қабатты косметичкалар","duoP":"Сыдырмасы бар екі бөлім, алынбалы органайзер және қылқаламдарға арналған резеңке. Фурнитура мен түсті таңдаңыз, ал есімді немесе инициалдарды бедерлеп саламыз.","crocEyebrow":"Жаңалық · 3 түс","crocH2":"Инициалдары бар косметичкалар","crocP":"Қолтырауын терісіне ұқсас бедер, алтын түсті фурнитура және инициалдарыңыз жазылған тақтайша. Ішінде жұмсақ қаптама және 4 бөлім.","stonesEyebrow":"Палитра · 11 түс","stonesH2":"Кристалдардың түстері","stonesP":"Кез келген түс кез келген қысқыш пен тараққа жарасады. Түсті осы жерден немесе бұйымды рәсімдеген кезде таңдаңыз.","stoneHint":"Таңдау үшін түсті басыңыз","stonePicked":"Таңдалған түс: <b>{c}</b>. Енді <a href=\"#catalog\">каталогтан</a> негізді таңдаңыз","stoneToast":"«{c}» түсі таңдалды","worksH2":"<em>Дайын</em> сыйлық осылай көрінеді","worksP":"Әр есімді қолмен, кристалды бір-бірлеп төсейміз. Жұмысты бастамас бұрын жазылуы мен орналасуын сізбен келісеміз.","moreIg":"Instagram-да басқа жұмыстар","alt1":"Қызғылт кристалдардан есім төселген қызғылт тарақ пен қысқыш","alt2":"Бокалдардағы есімдері бар сүтті және тасбақа сауыты түсті қысқыштар","alt3":"Тасбақа сауыты түсті жиынтық: есімі бар қысқыш пен гравюрасы бар тарақ","howH2":"Сыйлыққа дейін бес қадам","s1h":"Бұйымды таңдаңыз","s1p":"Жоғарыдағы коллекциялардан қысқыш, тарақ немесе косметичка.","s2h":"Жазуды қосыңыз","s2p":"Есім мен кристалдар түсі немесе косметичкаға арналған инициалдар.","s3h":"Себетті толтырыңыз","s3p":"Әртүрлі адамдарға бірден бірнеше сыйлық қосуға болады.","s4h":"Тапсырысты рәсімдеңіз","s4p":"Себет бізге WhatsApp-қа дайын хабарлама болып жіберіледі. Біз мәліметтер мен төлемді растаймыз.","s5h":"Сыйлықты алыңыз","s5p":"1,5–2 аптадан кейін DUÉLLE фирмалық қорабында.","footP":"Есімі бар қысқыштар, тарақтар мен косметичкалар. Әр тапсырысқа қолмен жасалады.","contact":"Байланыс","customers":"Сатып алушыларға","preorderWork":"Алдын ала тапсырыс бойынша жұмыс істейміз","madeIn":"Дайындау 1,5–2 апта","city":"Алматы","close":"Жабу","closeCart":"Себетті жабу","stoneColour":"Кристалдар түсі:","colour":"Түсі:","nameLbl":"Жазуға арналған есім","nameOrInit":"Бедерлеуге арналған есім немесе инициалдар","initPlate":"Тақтайшадағы инициалдар","phAmina":"Мысалы, Amina","phAS":"Мысалы, A.S","phAminaRu":"Мысалы, Амина","less":"Азайту","more":"Көбейту","addCart":"Себетке қосу","saveChanges":"Өзгерістерді сақтау","note1":"Алдын ала тапсырыс · дайындау 1,5–2 апта","note2":"Жұмыс алдында жазылуын сізбен келісеміз","other":"басқа","otherColour":"Басқа түс","otherChat":"басқа, хат алмасуда нақтылаймын","saved":"Өзгерістер сақталды","inCart":"{t} себетке қосылды","copied":"Тапсырыс көшірілді","cartAria":"Себет, тауарлар саны: {n}","emptyH":"Себет әзірге бос","emptyP":"Қысқыш, тарақ немесе косметичка таңдап, есім қосыңыз.","toCollections":"Коллекцияларға өту","view":"Қарау","remove":"Жою","each":"бір данасы {p}","fewerBags":"Пакеттерді азайту","moreBags":"Пакеттерді көбейту","add":"Қосу","orderData":"Тапсырыс деректері","yourName":"Атыңыз","cityLbl":"Қала","wishes":"Тілектер","totalN":"Барлығы · {n} дана","orderWa":"WhatsApp арқылы рәсімдеу","copy":"Көшіру","toIg":"Instagram-ға","igHint":"Instagram үшін тапсырысты көшіріп, Direct-ке қойыңыз","optEmb":"Бедер: ","optInit":"Инициалдар: ","optName":"Есім: ","optStones":"Кристалдар: ","tbc":"нақтылаймын","otherTbc":"басқа түс, нақтылаймын","msgHello":"Сәлеметсіз бе! DUÉLLE-ге алдын ала тапсырыс бергім келеді:","msgTotal":"Барлығы: ","msgName":"Менің атым: ","msgCity":"Қала: ","msgWish":"Тілектер: ","giftName":"DUÉLLE сыйлық пакеті","newTag":"Жаңалық","video":"Бейне","photo":"Фото","open":"Ашу","hwGold":"Алтын түсті фурнитура","hwSilver":"Күміс түсті фурнитура","hwGoldL":"алтын түсті фурнитура","hwSilverL":"күміс түсті фурнитура","gold":"алтын","silver":"күміс","duoName":"Екі қабатты косметичка","crocName":"Инициалдары бар косметичка","tClaw":"«{n}» қысқышы","tBrush":"«{n}» тарағы","tBag":"«{n}» косметичкасы","tDuo":"«{n}» екі қабатты косметичкасы","dClaw":"Таңдалған түстегі кристалдармен есім төселген шаш қысқышы.","dBrush":"Сабында DUÉLLE гравюрасы, ал кең бөлігінде кристалдардан есім бар тарақ.","dCroc":"Қолтырауын бедерлі тері, инициалдар тақтайшасы, ішінде 4 бөлім.","dDuo":"Сыдырмасы бар екі бөлім, алынбалы органайзер және қылқаламдарға арналған резеңке.","dPatch":"Инициалдар былғары тақтайшада.","dNoPatch":"Есім немесе инициалдар тікелей теріге алтынмен бедерленеді.","clawNames":["Қою тасбақа сауыты","Інжу толқыны","Сүтті жылтыр","Шабдалы мозаикасы","Кәріптас тасбақа сауыты","Жылтырлы пудра","Қызғылт мәрмәр","Қызғылт мозаика","Қызғылт інжу","Қызғылт құйын","Көгілдір седеп","Жалбыз-көгілдір","Лаванда мәрмәрі","Жылтырлы сұр-көгілдір","Ақ мозаика","Ваниль жылтыры","Алтын түсті мозаика","Лимон мозаикасы"],"brushNames":["Седеп қабыршақ","Тасбақа сауыты","Қызғылт мозаика","Кемпірқосақ седебі","Көгілдір седеп","Күлгін седеп","Қызғылт мәрмәр","Қызғылт інжу","Кәріптас мәрмәрі"],"stones":["Қызыл","Көгілдір","Қара","Мөлдір","Көк","Жасыл","Ақшыл қызғылт","Фуксия","Қызғылт","Сирень түсті","Күлгін"],"bn_bordo":"Бордо","bd_bordo":"Терең шарап түсі және алтын түсті фурнитура.","bn_choco":"Шоколад","bd_choco":"Жылы шоколад реңкі және алтын түсті фурнитура.","bn_black":"Қара","bd_black":"Қатаң классика және алтын түсті фурнитура.","bn_burgundy":"Бургунди","bd_burgundy":"DUÉLLE-дің фирмалық шарап түсі және алтын түсті фурнитура.","bn_noir":"Нуар","bd_noir":"Алтын акценттері бар қара классика.","bn_mokko":"Мокко","bd_mokko":"Терең кофе реңкі және алтын түсті фурнитура.","bn_taupe":"Тауп","bd_taupe":"Бәріне жарасатын сабырлы сұр-бежевый түс. Күміс түсті фурнитура.","bn_pudra":"Пудра","bd_pudra":"Нәзік пудра-қызғылт түс және күміс түсті фурнитура.","bn_sliva":"Алхоры","bd_sliva":"Күміс түсті фурнитурасы бар қою алхоры түсі.","bn_kashtan":"Каштан","bd_kashtan":"Жылы каштан реңкі және күміс түсті фурнитура.","bn_karamel":"Карамель","bd_karamel":"Күміс түсті фурнитурасы бар ашық карамель.","bn_onyx":"Оникс","bd_onyx":"Терең қара және салқын күміс."},"en":{"title":"DUÉLLE — gifts with a name","announce":"New Year pre-orders are open · made in 1.5–2 weeks","how":"How to order","cart":"Cart","home":"DUÉLLE, home","sections":"Sections","claws":"Claw clips","brushes":"Brushes","bags":"Cosmetic bags","stonesNav":"Crystals","works":"Our work","heroAlt":"Illustration: a woman in a fur coat with a DUÉLLE bag by a winter boutique window","heroEyebrow":"New Year collection","heroH1":"A gift with <em>her&nbsp;name</em> on&nbsp;it","heroLead":"Claw clips, brushes and cosmetic bags, handmade for every order. We set the name in crystals, and the gift arrives in a signature DUÉLLE box.","chooseGift":"Choose a gift","timerEyebrow":"Until the New Year collection ends","days":"days","hours":"hours","mins":"min","secs":"sec","p1b":"Name in crystals","p1s":"set by hand","p2b":"Signature box","p2s":"ready to give","p3b":"Pre-order","p3s":"1.5–2 weeks","catalog":"Catalog","catalogH2":"Choose your base","catalogP":"We'll set the name in crystals of the colour you choose. Tap an item to customise it.","categories":"Categories","anyClaw":"Any claw clip with a name","anyBrush":"Any brush with a name","choose":"Choose","duoH2":"Two-tier cosmetic bags","duoP":"Two zip compartments, a removable organiser and an elastic strap for brushes. Choose the hardware and colour, and we'll emboss a name or initials.","crocEyebrow":"New · 3 colours","crocH2":"Cosmetic bags with initials","crocP":"Croc-embossed leather, gold hardware and a plaque with your initials. Soft lining and 4 compartments inside.","stonesEyebrow":"Palette · 11 colours","stonesH2":"Crystal colours","stonesP":"Any colour works with any clip or brush. Pick a colour here or while customising your item.","stoneHint":"Tap a colour to select it","stonePicked":"Selected colour: <b>{c}</b>. Now choose a base <a href=\"#catalog\">in the catalog</a>","stoneToast":"Colour “{c}” selected","worksH2":"This is what the <em>finished</em> gift looks like","worksP":"We set every name by hand, crystal by crystal. Before we start, we confirm the spelling and placement with you.","moreIg":"More work on Instagram","alt1":"Pink brush and claw clip with a name in pink crystals","alt2":"Milky and tortoiseshell claw clips with names on glasses","alt3":"Tortoiseshell set: a claw clip with a name and an engraved brush","howH2":"Five steps to your gift","s1h":"Choose an item","s1p":"A claw clip, brush or cosmetic bag from the collections above.","s2h":"Add the lettering","s2p":"A name and crystal colour, or initials for a cosmetic bag.","s3h":"Fill your cart","s3p":"You can add several gifts for different people at once.","s4h":"Place your order","s4p":"Your cart is sent to us on WhatsApp as a ready-made message. We confirm the details and payment.","s5h":"Receive your gift","s5p":"In 1.5–2 weeks, in a signature DUÉLLE box.","footP":"Claw clips, brushes and cosmetic bags with a name. Handmade for every order.","contact":"Contact","customers":"For customers","preorderWork":"We work on pre-order","madeIn":"Made in 1.5–2 weeks","city":"Almaty","close":"Close","closeCart":"Close cart","stoneColour":"Crystal colour:","colour":"Colour:","nameLbl":"Name to set","nameOrInit":"Name or initials to emboss","initPlate":"Initials on the plaque","phAmina":"e.g. Amina","phAS":"e.g. A.S","phAminaRu":"e.g. Amina","less":"Less","more":"More","addCart":"Add to cart","saveChanges":"Save changes","note1":"Pre-order · made in 1.5–2 weeks","note2":"We'll confirm the spelling with you before we start","other":"other","otherColour":"Other colour","otherChat":"other, I'll specify in chat","saved":"Changes saved","inCart":"{t} added to cart","copied":"Order copied","cartAria":"Cart, items: {n}","emptyH":"Your cart is empty","emptyP":"Choose a clip, brush or cosmetic bag and add a name.","toCollections":"Go to collections","view":"View","remove":"Remove","each":"{p} each","fewerBags":"Fewer bags","moreBags":"More bags","add":"Add","orderData":"Order details","yourName":"Your name","cityLbl":"City","wishes":"Notes","totalN":"Total · {n} pcs","orderWa":"Order via WhatsApp","copy":"Copy","toIg":"To Instagram","igHint":"For Instagram, copy the order and paste it into Direct","optEmb":"Embossing: ","optInit":"Initials: ","optName":"Name: ","optStones":"Crystals: ","tbc":"to be confirmed","otherTbc":"other colour, to be confirmed","msgHello":"Hello! I'd like to place a pre-order with DUÉLLE:","msgTotal":"Total: ","msgName":"My name: ","msgCity":"City: ","msgWish":"Notes: ","giftName":"DUÉLLE gift bag","newTag":"New","video":"Video","photo":"Photo","open":"Open","hwGold":"Gold hardware","hwSilver":"Silver hardware","hwGoldL":"gold hardware","hwSilverL":"silver hardware","gold":"gold","silver":"silver","duoName":"Two-tier cosmetic bag","crocName":"Cosmetic bag with initials","tClaw":"“{n}” claw clip","tBrush":"“{n}” brush","tBag":"“{n}” cosmetic bag","tDuo":"“{n}” two-tier cosmetic bag","dClaw":"A claw clip with a name set in crystals of your chosen colour.","dBrush":"A brush with DUÉLLE engraved on the handle and a crystal name on the head.","dCroc":"Croc-embossed leather, an initials plaque and 4 compartments inside.","dDuo":"Two zip compartments, a removable organiser and an elastic strap for brushes.","dPatch":"Initials on a leather plaque.","dNoPatch":"A name or initials embossed in gold directly on the leather.","clawNames":["Dark tortoiseshell","Pearl wave","Milky gloss","Peach mosaic","Amber tortoiseshell","Glitter powder","Pink marble","Pink mosaic","Pink pearl","Pink swirl","Blue mother-of-pearl","Mint blue","Lavender marble","Glitter grey-blue","White mosaic","Vanilla gloss","Golden mosaic","Lemon mosaic"],"brushNames":["Pearl shell","Tortoiseshell","Pink mosaic","Iridescent pearl","Blue mother-of-pearl","Lilac mother-of-pearl","Pink marble","Pink pearl","Amber marble"],"stones":["Red","Light blue","Black","Clear","Blue","Green","Pale pink","Fuchsia","Pink","Lilac","Violet"],"bn_bordo":"Bordeaux","bd_bordo":"Deep wine colour and gold hardware.","bn_choco":"Chocolate","bd_choco":"Warm chocolate shade and gold hardware.","bn_black":"Black","bd_black":"Timeless classic with gold hardware.","bn_burgundy":"Burgundy","bd_burgundy":"DUÉLLE's signature wine colour with gold hardware.","bn_noir":"Noir","bd_noir":"Black classic with gold accents.","bn_mokko":"Mocha","bd_mokko":"Deep coffee shade with gold hardware.","bn_taupe":"Taupe","bd_taupe":"A calm grey-beige that goes with everything. Silver hardware.","bn_pudra":"Powder","bd_pudra":"Soft powder pink with silver hardware.","bn_sliva":"Plum","bd_sliva":"Dark plum with silver hardware.","bn_kashtan":"Chestnut","bd_kashtan":"Warm chestnut shade with silver hardware.","bn_karamel":"Caramel","bd_karamel":"Light caramel with silver hardware.","bn_onyx":"Onyx","bd_onyx":"Deep black and cool silver."}};
+var LANG="ru";
+try{var ql=(location.search.match(/[?&]lang=(ru|kk|en)/)||[])[1];var sl=localStorage.getItem("duelle_lang");LANG=ql||((sl&&I18N[sl])?sl:"ru")}catch(e){}
+function t(k,v){var x=(I18N[LANG]&&I18N[LANG][k]!=null)?I18N[LANG][k]:I18N.ru[k];if(v)for(var n in v)x=String(x).split("{"+n+"}").join(v[n]);return x}
 
+var BAGS = [{key:"bordo",c:"#5A1424"},{key:"choco",c:"#3B2320"},{key:"black",c:"#141214"}];
 /* Двухъярусные косметички. patch: true = есть шильдик для инициалов, false = тиснение имени прямо на коже */
 var DUO = [
-  {key:"burgundy",c:"#5E1B2B",name:"Бургунди",hw:"gold",patch:true,desc:"Фирменный винный цвет DUÉLLE и золотая фурнитура."},
-  {key:"noir",c:"#16141A",name:"Нуар",hw:"gold",patch:true,desc:"Чёрная классика с золотыми акцентами."},
-  {key:"mokko",c:"#4E3F33",name:"Мокко",hw:"gold",patch:true,desc:"Глубокий кофейный оттенок и золотая фурнитура."},
-  {key:"taupe",c:"#9C958A",name:"Тауп",hw:"silver",patch:true,desc:"Спокойный серо-бежевый, который подходит ко всему. Серебряная фурнитура."},
-  {key:"pudra",c:"#EDC9CC",name:"Пудра",hw:"silver",patch:false,desc:"Нежный пудрово-розовый и серебряная фурнитура."},
-  {key:"sliva",c:"#4B1D27",name:"Слива",hw:"silver",patch:false,desc:"Тёмная слива с серебряной фурнитурой."},
-  {key:"kashtan",c:"#70301F",name:"Каштан",hw:"silver",patch:false,desc:"Тёплый каштановый оттенок и серебряная фурнитура."},
-  {key:"karamel",c:"#B9794A",name:"Карамель",hw:"silver",patch:false,desc:"Светлая карамель с серебряной фурнитурой."},
-  {key:"onyx",c:"#1C1C1E",name:"Оникс",hw:"silver",patch:false,desc:"Глубокий чёрный и холодное серебро."}
+  {key:"burgundy",c:"#5E1B2B",hw:"gold",patch:true},
+  {key:"noir",c:"#16141A",hw:"gold",patch:true},
+  {key:"mokko",c:"#4E3F33",hw:"gold",patch:true},
+  {key:"taupe",c:"#9C958A",hw:"silver",patch:true},
+  {key:"pudra",c:"#EDC9CC",hw:"silver",patch:false},
+  {key:"sliva",c:"#4B1D27",hw:"silver",patch:false},
+  {key:"kashtan",c:"#70301F",hw:"silver",patch:false},
+  {key:"karamel",c:"#B9794A",hw:"silver",patch:false},
+  {key:"onyx",c:"#1C1C1E",hw:"silver",patch:false}
 ];
 
 function pad(n){return (n<10?"0":"")+n}
-var PRODUCTS = {};
+var PRODUCTS = {}, STONES = [];
 var LIST = {claw:[],brush:[],bag:[],duo:[]};
-CLAWS.forEach(function(n,i){var id="k"+pad(i+1);PRODUCTS[id]={id:id,cat:"claw",code:"К-"+pad(i+1),name:n,title:"Крабик «"+n+"»",img:"img/"+id+".jpg",desc:"Крабик для волос с именем, выложенным кристаллами выбранного цвета."};LIST.claw.push(id)});
-BRUSHES.forEach(function(n,i){var id="r"+pad(i+1);PRODUCTS[id]={id:id,cat:"brush",code:"Р-"+pad(i+1),name:n,title:"Расчёска «"+n+"»",img:"img/"+id+".jpg",desc:"Расчёска с гравировкой DUÉLLE на ручке и именем из кристаллов на широкой части."};LIST.brush.push(id)});
-BAGS.forEach(function(b,i){var id="bag-"+b.key;PRODUCTS[id]={id:id,cat:"bag",code:"КС-"+(i+1),name:b.name,title:"Косметичка «"+b.name+"»",grp:"croc",c:b.c,hw:"gold",key:b.key,img:"img/bag-"+b.key+"-card.jpg",views:["card","open","main"].map(function(v){return "img/bag-"+b.key+"-"+v+".jpg"}),desc:b.desc+" Кожа с крокодиловым тиснением, шильдик с инициалами, 4 отделения внутри."};LIST.bag.push(id)});
-DUO.forEach(function(b,i){var id="duo-"+b.key;PRODUCTS[id]={id:id,cat:"bag",line:"duo",pers:b.patch?"initials":"name",code:"КД-"+pad(i+1)+" · "+(b.hw==="gold"?"золото":"серебро"),name:b.name,title:"Двухъярусная косметичка «"+b.name+"»",img:"img/duo-"+b.key+".jpg",views:["img/duo-"+b.key+".jpg","img/duo-open.jpg","img/duo-video.mp4"],desc:b.desc+" Два отделения на молнии, съёмный органайзер и резинка для кистей. "+(b.patch?"Инициалы на кожаном шильдике.":"Имя или инициалы золотым тиснением прямо на коже.")};PRODUCTS[id].c=b.c;PRODUCTS[id].hw=b.hw;PRODUCTS[id].grp=b.hw;PRODUCTS[id].key=b.key;LIST.duo.push(id)});
+function buildProducts(){
+  var first=!LIST.claw.length;STONES=t("stones");GIFT.name=t("giftName");
+  t("clawNames").forEach(function(n,i){var id="k"+pad(i+1);PRODUCTS[id]={id:id,cat:"claw",code:"К-"+pad(i+1),name:n,title:t("tClaw",{n:n}),img:"img/"+id+".jpg",desc:t("dClaw")};if(first)LIST.claw.push(id)});
+  t("brushNames").forEach(function(n,i){var id="r"+pad(i+1);PRODUCTS[id]={id:id,cat:"brush",code:"Р-"+pad(i+1),name:n,title:t("tBrush",{n:n}),img:"img/"+id+".jpg",desc:t("dBrush")};if(first)LIST.brush.push(id)});
+  BAGS.forEach(function(b,i){var id="bag-"+b.key,n=t("bn_"+b.key);PRODUCTS[id]={id:id,cat:"bag",code:"КС-"+(i+1),name:n,title:t("tBag",{n:n}),grp:"croc",c:b.c,hw:"gold",key:b.key,img:"img/bag-"+b.key+"-card.jpg",views:["card","open","main"].map(function(v){return "img/bag-"+b.key+"-"+v+".jpg"}),desc:t("bd_"+b.key)+" "+t("dCroc")};if(first)LIST.bag.push(id)});
+  DUO.forEach(function(b,i){var id="duo-"+b.key,n=t("bn_"+b.key);PRODUCTS[id]={id:id,cat:"bag",line:"duo",pers:b.patch?"initials":"name",code:"КД-"+pad(i+1)+" · "+t(b.hw),name:n,title:t("tDuo",{n:n}),img:"img/duo-"+b.key+".jpg",views:["img/duo-"+b.key+".jpg","img/duo-open.jpg","img/duo-video.mp4"],desc:t("bd_"+b.key)+" "+t("dDuo")+" "+t(b.patch?"dPatch":"dNoPatch"),c:b.c,hw:b.hw,grp:b.hw,key:b.key};if(first)LIST.duo.push(id)});
+}
+buildProducts();
 
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
-function money(n){return n.toLocaleString("ru-RU").replace(/,/g," ")+" ₸"}
+function money(n){return n.toLocaleString("ru-RU").replace(/[,\s]/g,"\u00a0")+"\u00a0₸"}
 function priceOf(p){return p.line?PRICES[p.line]:PRICES[p.cat]}
 function priceLabel(p){var v=priceOf(p);return v==null?"":money(v)}
 
 /* ===== Каталог ===== */
 function renderGrid(cat,el){
   $(el).innerHTML=LIST[cat].map(function(id){var p=PRODUCTS[id];
-    return '<button class="card" type="button" data-id="'+id+'"><span class="ph"><img src="'+p.img+'" alt="'+esc(p.title)+'" loading="lazy"><span class="quick">Выбрать</span></span>'+
+    return '<button class="card" type="button" data-id="'+id+'"><span class="ph"><img src="'+p.img+'" alt="'+esc(p.title)+'" loading="lazy"><span class="quick">'+t("choose")+'</span></span>'+
       '<span class="info"><span class="code">'+p.code+'</span><span class="nm">'+esc(p.name)+'</span>'+((cat==='bag'||cat==='duo')?'<span class="pr">'+priceLabel(p)+'</span>':'')+'</span></button>';
   }).join("");
 }
 renderGrid("claw","gridClaws");renderGrid("brush","gridBrushes");
 function renderStones(){
   $("gridStones").innerHTML=STONES.map(function(s,i){return '<button type="button" class="stone" data-s="'+i+'" aria-pressed="'+(picked===i)+'"><img src="img/s'+pad(i+1)+'.jpg" alt="" loading="lazy"><span>'+s+'</span></button>'}).join("");
-  $("stoneNote").innerHTML=picked==null?"Нажмите на цвет, чтобы выбрать его":'Выбран цвет: <b>'+STONES[picked].toLowerCase()+'</b>. Теперь выберите основу <a href="#catalog">в каталоге</a>';
+  $("stoneNote").innerHTML=picked==null?t("stoneHint"):t("stonePicked",{c:esc(STONES[picked].toLowerCase())});
 }
 var picked=null;
 try{var ps=localStorage.getItem("duelle_stone");if(ps!==null&&STONES[+ps])picked=+ps}catch(e){}
 renderStones();
-$("gridStones").addEventListener("click",function(e){var b=e.target.closest(".stone");if(!b)return;picked=+b.dataset.s;cur.stone=picked;try{localStorage.setItem("duelle_stone",picked)}catch(e){}renderStones();toast("Цвет «"+STONES[picked].toLowerCase()+"» выбран",true)});
+$("gridStones").addEventListener("click",function(e){var b=e.target.closest(".stone");if(!b)return;picked=+b.dataset.s;cur.stone=picked;try{localStorage.setItem("duelle_stone",picked)}catch(e){}renderStones();toast(t("stoneToast",{c:STONES[picked].toLowerCase()}),true)});
 
 /* ===== Двухъярусные: две карточки (золото / серебро), выбор цвета ===== */
-var GROUPS=[{hw:"gold",title:"Золотая фурнитура",box:"duoCards"},{hw:"silver",title:"Серебряная фурнитура",box:"duoCards"},{hw:"croc",title:"Золотая фурнитура",box:"crocCard",name:"Косметичка с инициалами"}];
+var GROUPS=[{hw:"gold",title:"hwGold",box:"duoCards",name:"duoName"},{hw:"silver",title:"hwSilver",box:"duoCards",name:"duoName"},{hw:"croc",title:"hwGold",box:"crocCard",name:"crocName"}];
 var duoSel={};
 GROUPS.forEach(function(g){g.ids=LIST.duo.concat(LIST.bag).filter(function(id){return PRODUCTS[id].grp===g.hw});duoSel[g.hw]=g.ids[0]});
-function hwName(p){return p.hw==="gold"?"золотая фурнитура":"серебряная фурнитура"}
-function cw(n){return n+" "+(n%10===1&&n%100!==11?"цвет":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"цвета":"цветов")}
+function hwName(p){return t(p.hw==="gold"?"hwGoldL":"hwSilverL")}
+function cw(n){if(LANG==="kk")return n+" түс";if(LANG==="en")return n+(n===1?" colour":" colours");return n+" "+(n%10===1&&n%100!==11?"цвет":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"цвета":"цветов")}
 function dots(sel){var gr=PRODUCTS[sel].grp;return LIST.duo.concat(LIST.bag).filter(function(id){return PRODUCTS[id].grp===gr}).map(function(id){var q=PRODUCTS[id];return '<button type="button" class="cd" data-k="'+id+'" style="--c:'+q.c+'" aria-pressed="'+(id===sel)+'" aria-label="'+esc(q.name)+'" title="'+esc(q.name)+'"></button>'}).join("")}
 function cardHTML(g){var p=PRODUCTS[duoSel[g.hw]];var hasVid=p.views&&isVid(p.views[p.views.length-1]);
   return '<article class="duo-card'+(g.hw==="croc"?" wide":"")+'" data-g="'+g.hw+'" style="--hw:'+(g.hw==="silver"?"#C8C8CC":"#C9A35A")+'">'+
-    '<button type="button" class="ph" data-open aria-label="Открыть '+esc(p.title)+'">'+(g.hw!=="croc"?'<span class="tag">Новинка</span>':'')+(hasVid?'<span class="vbtn" data-video>Видео</span>':'')+'<img src="'+p.img+'" alt="'+esc(p.title)+'"></button>'+
-    '<div class="di"><p class="eyebrow"><i></i>'+g.title+'<span class="cnt"> · '+cw(g.ids.length)+'</span></p><h4>'+(g.name||"Двухъярусная косметичка")+'</h4>'+(priceLabel(p)?'<p class="pr">'+priceLabel(p)+'</p>':'')+
-    '<div class="fld"><span class="lbl">Цвет: <span class="cd-name">'+esc(p.name)+'</span></span><div class="cdots">'+dots(p.id)+'</div></div>'+
-    '<button type="button" class="btn" data-open>Выбрать</button></div></article>';
+    '<button type="button" class="ph" data-open aria-label="'+esc(t("open")+": "+p.title)+'">'+(g.hw!=="croc"?'<span class="tag">'+t("newTag")+'</span>':'')+(hasVid?'<span class="vbtn" data-video>'+t("video")+'</span>':'')+'<img src="'+p.img+'" alt="'+esc(p.title)+'"></button>'+
+    '<div class="di"><p class="eyebrow"><i></i>'+t(g.title)+'<span class="cnt"> · '+cw(g.ids.length)+'</span></p><h4>'+t(g.name)+'</h4>'+(priceLabel(p)?'<p class="pr">'+priceLabel(p)+'</p>':'')+
+    '<div class="fld"><span class="lbl">'+t("colour")+' <span class="cd-name">'+esc(p.name)+'</span></span><div class="cdots">'+dots(p.id)+'</div></div>'+
+    '<button type="button" class="btn" data-open>'+t("choose")+'</button></div></article>';
 }
 function renderDuo(){
   $("duoCards").innerHTML=GROUPS.filter(function(g){return g.box==="duoCards"}).map(cardHTML).join("");
@@ -662,7 +671,7 @@ function openProduct(id,opener,li){
   $("toast").classList.remove("on");
   applyProduct(p);
   $("pdText").value=L?L.text:"";
-  $("addBtn").textContent=L?"Сохранить изменения":"Добавить в корзину";
+  $("addBtn").textContent=L?t("saveChanges"):t("addCart");
   renderSwatches();$("qVal").textContent=cur.qty;
   $("pd").hidden=false;showScrim(true);
   requestAnimationFrame(function(){$("pd").classList.add("on")});
@@ -675,8 +684,8 @@ function applyProduct(p){
   var isBag=p.cat==="bag";
   $("fStone").hidden=isBag;
   var byName=p.pers==="name";
-  $("pdTextLbl").textContent=byName?"Имя или инициалы для тиснения":isBag?"Инициалы на шильдике":"Имя для надписи";
-  $("pdText").placeholder=byName?"Например, Amina":isBag?"Например, A.S":"Например, Амина";
+  $("pdTextLbl").textContent=byName?t("nameOrInit"):isBag?t("initPlate"):t("nameLbl");
+  $("pdText").placeholder=byName?t("phAmina"):isBag?t("phAS"):t("phAminaRu");
   $("pdText").maxLength=byName?12:isBag?5:30;
   $("pdText").style.textTransform=(isBag&&!byName)?"uppercase":"none";
   var isDuo=!!p.grp;$("fColor").hidden=!isDuo;
@@ -689,13 +698,13 @@ function renderMedia(){
   var p=PRODUCTS[cur.id];var src=p.views?p.views[cur.view]:p.img;var vid=$("pdVid");
   if(isVid(src)){$("pdImg").hidden=true;vid.hidden=false;if(vid.getAttribute("src")!==src)vid.src=src;vid.muted=true;var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){})}
   else{vid.pause();vid.hidden=true;$("pdImg").hidden=false;$("pdImg").src=src;$("pdImg").alt=p.title}
-  $("pdThumbs").innerHTML=p.views?p.views.map(function(v,i){return '<button type="button" class="'+(isVid(v)?"vt":"")+'" data-v="'+i+'" aria-pressed="'+(i===cur.view)+'" aria-label="'+(isVid(v)?"Видео":"Фото "+(i+1))+'"><img src="'+(isVid(v)?"img/duo-video.jpg":v)+'" alt="">'+(isVid(v)?'<span class="play" aria-hidden="true"></span>':'')+'</button>'}).join(""):"";
+  $("pdThumbs").innerHTML=p.views?p.views.map(function(v,i){return '<button type="button" class="'+(isVid(v)?"vt":"")+'" data-v="'+i+'" aria-pressed="'+(i===cur.view)+'" aria-label="'+(isVid(v)?t("video"):t("photo")+" "+(i+1))+'"><img src="'+(isVid(v)?"img/duo-video.jpg":v)+'" alt="">'+(isVid(v)?'<span class="play" aria-hidden="true"></span>':'')+'</button>'}).join(""):"";
 }
 function renderSwatches(){
   var h=STONES.map(function(s,i){return '<button type="button" class="sw" data-s="'+i+'" aria-pressed="'+(cur.stone===i)+'" aria-label="'+s+'" title="'+s+'"><img src="img/s'+pad(i+1)+'.jpg" alt=""></button>'}).join("");
-  h+='<button type="button" class="sw other" data-s="-1" aria-pressed="'+(cur.stone===-1)+'" aria-label="Другой цвет">другой</button>';
+  h+='<button type="button" class="sw other" data-s="-1" aria-pressed="'+(cur.stone===-1)+'" aria-label="'+t("otherColour")+'">'+t("other")+'</button>';
   $("swatches").innerHTML=h;
-  $("swName").textContent=cur.stone===-1?"другой, уточню в переписке":STONES[cur.stone];
+  $("swName").textContent=cur.stone===-1?t("otherChat"):STONES[cur.stone];
 }
 function closeProduct(){
   $("pdVid").pause();
@@ -712,9 +721,9 @@ $("pdClose").addEventListener("click",closeProduct);
 $("addBtn").addEventListener("click",function(){
   var p=PRODUCTS[cur.id];var text=$("pdText").value.trim();if(p.cat==="bag"&&p.pers!=="name")text=text.toUpperCase();
   var line={id:p.id,stone:p.cat==="bag"?null:cur.stone,text:text,qty:cur.qty};
-  if(editIdx!=null&&cart[editIdx]){cart[editIdx]=line;save();renderCart();closeProduct();toast("Изменения сохранены",true);return}
+  if(editIdx!=null&&cart[editIdx]){cart[editIdx]=line;save();renderCart();closeProduct();toast(t("saved"),true);return}
   addToCart(line);
-  closeProduct();toast(p.title+" в корзине");
+  closeProduct();toast(t("inCart",{t:p.title}));
 });
 document.addEventListener("click",function(e){var c=e.target.closest(".card");if(c)openProduct(c.dataset.id,c)});
 
@@ -733,8 +742,8 @@ function addToCart(l){
 function count(){return cart.reduce(function(s,l){return s+l.qty},0)}
 function optText(l){
   var p=PRODUCTS[l.id],o=[];
-  if(p.cat==="bag")o.push((p.pers==="name"?"Тиснение: ":"Инициалы: ")+(l.text||"уточню"));
-  else{o.push("Имя: "+(l.text||"уточню"));o.push("Кристаллы: "+(l.stone===-1?"другой цвет, уточню":STONES[l.stone].toLowerCase()))}
+  if(p.cat==="bag")o.push((p.pers==="name"?t("optEmb"):t("optInit"))+(l.text||t("tbc")));
+  else{o.push(t("optName")+(l.text||t("tbc")));o.push(t("optStones")+(l.stone===-1?t("otherTbc"):STONES[l.stone].toLowerCase()))}
   return o;
 }
 function totals(){
@@ -744,59 +753,59 @@ function totals(){
 var form={name:"",city:"",comment:""};
 function renderCart(){
   var n=count();$("cartCount").textContent=n;$("cartCount").hidden=n===0;
-  $("cartBtn").setAttribute("aria-label","Корзина, товаров: "+n);
+  $("cartBtn").setAttribute("aria-label",t("cartAria",{n:n}));
   if(!cart.length){
-    $("drBody").innerHTML='<div class="empty"><h4>Корзина пока пуста</h4><p>Выберите крабик, расчёску или косметичку и добавьте имя.</p><a class="btn ghost" href="#catalog" id="emptyGo">Перейти к коллекциям</a></div>';
+    $("drBody").innerHTML='<div class="empty"><h4>'+t("emptyH")+'</h4><p>'+t("emptyP")+'</p><a class="btn ghost" href="#catalog" id="emptyGo">'+t("toCollections")+'</a></div>';
     $("drFoot").innerHTML="";$("drFoot").hidden=true;
     $("emptyGo").addEventListener("click",closeCart);return;
   }
   $("drFoot").hidden=false;
   var h=cart.map(function(l,i){var p=PRODUCTS[l.id];var v=priceOf(p);
-    return '<div class="line"><button type="button" class="th'+(p.cat==="bag"?" light":"")+'" data-a="view" data-i="'+i+'" aria-label="Посмотреть '+esc(p.title)+'"><img src="'+p.img+'" alt=""></button><div>'+
+    return '<div class="line"><button type="button" class="th'+(p.cat==="bag"?" light":"")+'" data-a="view" data-i="'+i+'" aria-label="'+esc(t("view")+": "+p.title)+'"><img src="'+p.img+'" alt=""></button><div>'+
       '<button type="button" class="nm" data-a="view" data-i="'+i+'">'+esc(p.title)+'</button><div class="opt">'+optText(l).map(esc).join("<br>")+'</div>'+
-      '<div class="row"><div class="qty"><button type="button" data-a="minus" data-i="'+i+'" aria-label="Меньше">−</button><span>'+l.qty+'</span><button type="button" data-a="plus" data-i="'+i+'" aria-label="Больше">+</button></div>'+
+      '<div class="row"><div class="qty"><button type="button" data-a="minus" data-i="'+i+'" aria-label="'+t("less")+'">−</button><span>'+l.qty+'</span><button type="button" data-a="plus" data-i="'+i+'" aria-label="'+t("more")+'">+</button></div>'+
       '<span class="pr">'+(v==null?"":money(v*l.qty))+'</span></div>'+
-      '<button type="button" class="rm" data-a="rm" data-i="'+i+'">Удалить</button></div></div>';
+      '<button type="button" class="rm" data-a="rm" data-i="'+i+'">'+t("remove")+'</button></div></div>';
   }).join("");
   h+='<div class="gift"><div class="gift-th'+(GIFT.img?' has-img':'')+'">'+(GIFT.img?'<img src="'+GIFT.img+'" alt="">':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1 12H6z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/><path d="M12 13.5c-1.2-1.6-3.2-1.2-3.2.1 0 1.2 3.2 1.4 3.2 1.4s3.2-.2 3.2-1.4c0-1.3-2-1.7-3.2-.1z"/></svg>')+'</div>'+
-     '<div class="gift-info"><div class="nm">'+GIFT.name+'</div><div class="opt">'+money(GIFT.price)+' за штуку</div></div>'+
-     (gift?'<div class="qty"><button type="button" data-a="gminus" aria-label="Меньше пакетов">−</button><span>'+gift+'</span><button type="button" data-a="gplus" aria-label="Больше пакетов">+</button></div>':
-     '<button type="button" class="btn ghost gift-add" data-a="gplus">Добавить</button>')+'</div>';
-  h+='<div class="checkout"><h4>Данные для заказа</h4>'+
-     '<div class="fld"><label for="cName">Ваше имя</label><input id="cName" type="text" autocomplete="name" value="'+esc(form.name)+'"></div>'+
-     '<div class="fld"><label for="cCity">Город</label><input id="cCity" type="text" autocomplete="address-level2" value="'+esc(form.city)+'"></div>'+
-     '<div class="fld"><label for="cCom">Пожелания</label><textarea id="cCom" rows="2">'+esc(form.comment)+'</textarea></div></div>';
+     '<div class="gift-info"><div class="nm">'+GIFT.name+'</div><div class="opt">'+t("each",{p:money(GIFT.price)})+'</div></div>'+
+     (gift?'<div class="qty"><button type="button" data-a="gminus" aria-label="'+t("fewerBags")+'">−</button><span>'+gift+'</span><button type="button" data-a="gplus" aria-label="'+t("moreBags")+'">+</button></div>':
+     '<button type="button" class="btn ghost gift-add" data-a="gplus">'+t("add")+'</button>')+'</div>';
+  h+='<div class="checkout"><h4>'+t("orderData")+'</h4>'+
+     '<div class="fld"><label for="cName">'+t("yourName")+'</label><input id="cName" type="text" autocomplete="name" value="'+esc(form.name)+'"></div>'+
+     '<div class="fld"><label for="cCity">'+t("cityLbl")+'</label><input id="cCity" type="text" autocomplete="address-level2" value="'+esc(form.city)+'"></div>'+
+     '<div class="fld"><label for="cCom">'+t("wishes")+'</label><textarea id="cCom" rows="2">'+esc(form.comment)+'</textarea></div></div>';
   $("drBody").innerHTML=h;
   ["cName","cCity","cCom"].forEach(function(id,j){$(id).addEventListener("input",function(e){form[["name","city","comment"][j]]=e.target.value;updateLinks()})});
-  var t=totals();
-  $("drFoot").innerHTML='<div class="total"><span>Итого · '+n+' шт.</span><b>'+(t.sum?money(t.sum):"")+(t.unknown&&t.sum?" +":"")+'</b></div>'+
-    '<a class="btn block" id="waGo" target="_blank" rel="noopener" href="#">Оформить в WhatsApp</a>'+
-    '<div class="two"><button class="btn ghost" type="button" id="copyGo">Скопировать</button><a class="btn ghost" id="igGo" target="_blank" rel="noopener" href="https://ig.me/m/'+CONFIG.instagram+'">В Instagram</a></div>'+
-    '<p class="small">Для Instagram скопируйте заказ и вставьте его в Direct</p>';
+  var tt2=totals();
+  $("drFoot").innerHTML='<div class="total"><span>'+t("totalN",{n:n})+'</span><b>'+(tt2.sum?money(tt2.sum):"")+(tt2.unknown&&tt2.sum?" +":"")+'</b></div>'+
+    '<a class="btn block" id="waGo" target="_blank" rel="noopener" href="#">'+t("orderWa")+'</a>'+
+    '<div class="two"><button class="btn ghost" type="button" id="copyGo">'+t("copy")+'</button><a class="btn ghost" id="igGo" target="_blank" rel="noopener" href="https://ig.me/m/'+CONFIG.instagram+'">'+t("toIg")+'</a></div>'+
+    '<p class="small">'+t("igHint")+'</p>';
   $("copyGo").addEventListener("click",copyOrder);
   updateLinks();
 }
 function message(){
-  var L=["Здравствуйте! Хочу оформить предзаказ в DUÉLLE:",""];
+  var L=[t("msgHello"),""];
   cart.forEach(function(l,i){var p=PRODUCTS[l.id];var v=priceOf(p);
     L.push((i+1)+". "+p.title+" ("+p.code+") × "+l.qty+(v!=null?" — "+money(v*l.qty):""));
     optText(l).forEach(function(o){L.push("   "+o)});
   });
   if(gift)L.push((cart.length+1)+". "+GIFT.name+" × "+gift+" — "+money(GIFT.price*gift));
-  var t=totals();L.push("");
-  if(t.sum&&!t.unknown)L.push("Итого: "+money(t.sum));
-  if(form.name.trim())L.push("Меня зовут: "+form.name.trim());
-  if(form.city.trim())L.push("Город: "+form.city.trim());
-  if(form.comment.trim())L.push("Пожелания: "+form.comment.trim());
+  var tt2=totals();L.push("");
+  if(tt2.sum&&!tt2.unknown)L.push(t("msgTotal")+money(tt2.sum));
+  if(form.name.trim())L.push(t("msgName")+form.name.trim());
+  if(form.city.trim())L.push(t("msgCity")+form.city.trim());
+  if(form.comment.trim())L.push(t("msgWish")+form.comment.trim());
   return L.join("\n");
 }
 function updateLinks(){var a=$("waGo");if(a)a.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(message())}
 function copyOrder(){
   var txt=message();
-  var ok=function(){toast("Заказ скопирован",true)};
+  var ok=function(){toast(t("copied"),true)};
   try{navigator.clipboard.writeText(txt).then(ok,function(){fallbackCopy(txt)})}catch(e){fallbackCopy(txt)}
 }
-function fallbackCopy(txt){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Заказ скопирован",true)}catch(e){}ta.remove()}
+function fallbackCopy(txt){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(t("copied"),true)}catch(e){}ta.remove()}
 $("drBody").addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b)return;var i=+b.dataset.i,a=b.dataset.a;
   if(a==="view"){openProduct(cart[i].id,b,i);return}
   if(a==="gplus")gift=Math.min(20,gift+1);
@@ -821,10 +830,11 @@ $("toastOpen").addEventListener("click",function(){$("toast").classList.remove("
 
 
 /* ===== Вкладки каталога ===== */
-function setTab(t){
-  $("tabClaw").setAttribute("aria-selected",t==="claw");$("tabBrush").setAttribute("aria-selected",t==="brush");
-  $("gridClaws").hidden=t!=="claw";$("gridBrushes").hidden=t!=="brush";
-  $("tabPrice").innerHTML=(t==="claw"?"Любой крабик с именем":"Любая расчёска с именем")+" · <b>"+money(PRICES[t])+"</b>";
+var curTab="claw";
+function setTab(tb){curTab=tb;
+  $("tabClaw").setAttribute("aria-selected",tb==="claw");$("tabBrush").setAttribute("aria-selected",tb==="brush");
+  $("gridClaws").hidden=tb!=="claw";$("gridBrushes").hidden=tb!=="brush";
+  $("tabPrice").innerHTML=(tb==="claw"?t("anyClaw"):t("anyBrush"))+" · <b>"+money(PRICES[tb])+"</b>";
 }
 document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){setTab(b.dataset.tab)})});
 document.querySelectorAll("[data-go]").forEach(function(a){a.addEventListener("click",function(){setTab(a.dataset.go)})});
@@ -845,6 +855,20 @@ tick();setInterval(tick,1000);
     h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;width:'+sz.toFixed(0)+'px;height:'+sz.toFixed(0)+'px;opacity:'+(0.35+Math.random()*0.5).toFixed(2)+';animation-duration:'+dur.toFixed(1)+'s;animation-delay:-'+(Math.random()*dur).toFixed(1)+'s;--dx:'+(Math.random()*60-30).toFixed(0)+'px"><svg><use href="#flake"/></svg></i>';}
   box.innerHTML=h;})();
 renderCart();
+
+/* ===== Смена языка ===== */
+function applyLang(l){
+  if(!I18N[l])l="ru";LANG=l;try{localStorage.setItem("duelle_lang",l)}catch(e){}
+  document.documentElement.lang=l;document.title=t("title");
+  document.querySelectorAll("[data-i]").forEach(function(el){el.innerHTML=t(el.getAttribute("data-i"))});
+  document.querySelectorAll("[data-ia]").forEach(function(el){el.getAttribute("data-ia").split(";").forEach(function(pair){var q=pair.split(":");el.setAttribute(q[0],t(q[1]))})});
+  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l)});
+  buildProducts();
+  renderGrid("claw","gridClaws");renderGrid("brush","gridBrushes");renderStones();renderDuo();setTab(curTab);renderCart();
+  if(!$("pd").hidden&&cur.id){applyProduct(PRODUCTS[cur.id]);renderSwatches();$("addBtn").textContent=editIdx!=null?t("saveChanges"):t("addCart")}
+}
+document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){applyLang(b.dataset.lang)})});
+applyLang(LANG);
 </script>
 </body>
 </html>
