@@ -139,7 +139,13 @@ section{padding:96px 0 0}
 .croc-wrap .sec-head p{margin:0 auto}
 #fText[hidden],#note2[hidden]{display:none}
 #classicCard .ph{background:#fff}
-.pd .pd-media.white .thumbs button{background:#fff}
+.pd-life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pd-life[hidden]{display:none}
+.pd-life button{padding:0;border:0;background:none;cursor:pointer;aspect-ratio:2/3;overflow:hidden}
+.pd-life img{display:block;width:100%;height:100%;object-fit:cover}
+.zoom{margin:auto;padding:0;border:0;background:none;max-width:94vw;max-height:94vh;cursor:pointer}
+.zoom::backdrop{background:rgba(30,10,16,.8)}
+.zoom img{display:block;max-width:94vw;max-height:94vh}
 .pd .pd-media.white,.pd .pd-media.white .main{background:#fff}
 .duo-card{grid-template-rows:auto 1fr}
 .duo-card .di>*{margin:0}
@@ -555,6 +561,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
       </div>
       <p class="pd-price" id="pdPrice"></p>
       <p class="pd-desc" id="pdDesc"></p>
+      <div class="pd-life" id="pdLife" hidden></div>
       <div class="fld" id="fStone">
         <span class="lbl"><span data-i="stoneColour">Цвет кристаллов:</span> <span class="sw-name" id="swName"></span></span>
         <div class="swatches" id="swatches"></div>
@@ -587,6 +594,8 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,211,204,.18);padding
   <div class="dr-body" id="drBody"></div>
   <div class="dr-foot" id="drFoot"></div>
 </aside>
+
+<dialog class="zoom" id="zoom"><img id="zoomImg" alt=""></dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button type="button" id="toastOpen" data-i="cart">Корзина</button></div>
 
@@ -627,7 +636,7 @@ function buildProducts(){
   t("brushNames").forEach(function(n,i){var id="r"+pad(i+1);PRODUCTS[id]={id:id,cat:"brush",code:"Р-"+pad(i+1),name:n,title:t("tBrush",{n:n}),img:"img/"+id+".jpg",desc:t("dBrush")};if(first)LIST.brush.push(id)});
   BAGS.forEach(function(b,i){var id="bag-"+b.key,n=t("bn_"+b.key);PRODUCTS[id]={id:id,cat:"bag",code:"КС-"+(i+1),name:n,title:t("tBag",{n:n}),grp:"croc",c:b.c,hw:"gold",key:b.key,img:"img/bag-"+b.key+"-card.jpg",views:["card","open","main"].map(function(v){return "img/bag-"+b.key+"-"+v+".jpg"}),desc:t("bd_"+b.key)+" "+t("dCroc")};if(first)LIST.bag.push(id)});
   DUO.forEach(function(b,i){var id="duo-"+b.key,n=t("bn_"+b.key);PRODUCTS[id]={id:id,cat:"bag",line:"duo",pers:b.patch?"initials":"name",code:"КД-"+pad(i+1)+" · "+t(b.hw),name:n,title:t("tDuo",{n:n}),img:"img/duo-"+b.key+".jpg",views:["img/duo-"+b.key+".jpg","img/duo-open.jpg","img/duo-video.mp4"],desc:t("bd_"+b.key)+" "+t("dDuo")+" "+t(b.patch?"dPatch":"dNoPatch"),c:b.c,hw:b.hw,grp:b.hw,key:b.key};if(first)LIST.duo.push(id)});
-  CLASSIC.forEach(function(b,i){var id="classic-"+b.key,n=t("bn_c_"+b.key);PRODUCTS[id]={id:id,cat:"bag",line:"classic",pers:"none",stock:true,code:"КК-"+(i+1)+" · "+t("silver"),name:n,title:t("tClassic",{n:n}),img:"img/classic-"+b.key+".jpg",views:["img/classic-"+b.key+".jpg"].concat(b.key==="pink"?["img/classic-pink-1.jpg","img/classic-pink-2.jpg"]:[],["img/classic-open.jpg"]),desc:t("bd_c_"+b.key)+" "+t("dClassic"),c:b.c,hw:"silver",grp:"classic",key:b.key};if(first)LIST.classic.push(id)});
+  CLASSIC.forEach(function(b,i){var id="classic-"+b.key,n=t("bn_c_"+b.key);PRODUCTS[id]={id:id,cat:"bag",line:"classic",pers:"none",stock:true,code:"КК-"+(i+1)+" · "+t("silver"),name:n,title:t("tClassic",{n:n}),img:"img/classic-"+b.key+".jpg",life:["img/classic-life-1.jpg","img/classic-life-2.jpg","img/classic-life-3.jpg"],desc:t("bd_c_"+b.key)+" "+t("dClassic"),c:b.c,hw:"silver",grp:"classic",key:b.key};if(first)LIST.classic.push(id)});
 }
 buildProducts();
 
@@ -703,6 +712,7 @@ function openProduct(id,opener,li){
 }
 function applyProduct(p){
   $("pdCode").textContent=p.code;$("pdTitle").textContent=p.title;$("pdPrice").textContent=priceLabel(p);$("pdDesc").textContent=p.desc;
+  $("pdLife").hidden=!p.life;$("pdLife").innerHTML=(p.life||[]).map(function(v,i){return '<button type="button" aria-label="'+t("photo")+" "+(i+1)+'"><img src="'+v+'" alt=""></button>'}).join("");
   $("pdMedia").className="pd-media"+(p.cat==="bag"?" light":"")+(p.line==="classic"?" white":"");
   var isBag=p.cat==="bag";
   $("fStone").hidden=isBag;
@@ -717,6 +727,9 @@ function applyProduct(p){
   renderMedia();
 }
 $("colSw").addEventListener("click",function(e){var d=e.target.closest(".cd");if(!d)return;cur.id=d.dataset.k;cur.view=0;var q=PRODUCTS[cur.id];duoSel[q.grp]=cur.id;applyProduct(q);renderDuo()});
+$("pdLife").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;$("zoomImg").src=b.firstChild.getAttribute("src");$("zoom").showModal()});
+$("zoom").addEventListener("click",function(){$("zoom").close()});
+$("zoom").addEventListener("keydown",function(e){e.stopPropagation()});
 function isVid(v){return /\.mp4$/.test(v)}
 function renderMedia(){
   var p=PRODUCTS[cur.id];var src=p.views?p.views[cur.view]:p.img;var vid=$("pdVid");
